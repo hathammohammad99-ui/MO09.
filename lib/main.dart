@@ -6,7 +6,6 @@ List questions = [
   ['كم يساوي 345 + 278 ؟', '613', '623', '633', '523', 1],
   ['كم يساوي 6 × 7 ؟', '48', '36', '42', '49', 2],
   ['أي كسر يساوي النصف؟', '1/4', '2/3', '3/5', '2/4', 3],
-  ['في الحافلة 45 راكبا ونزل 18. كم راكبا بقي؟', '37', '27', '63', '33', 1],
   ['أي مما يلي يعطي ضوءا من نفسه؟', 'القمر', 'المرآة', 'الشمس', 'الكتاب', 2],
   ['ما العضو الذي يضخ الدم في الجسم؟', 'الرئتان', 'الكبد', 'المعدة', 'القلب', 3],
   ['أي حيوان من الثدييات؟', 'القطة', 'الثعبان', 'الضفدع', 'السمكة', 0],
@@ -21,9 +20,7 @@ List questions = [
   ['أي مصدر طاقة متجدد؟', 'الفحم', 'الرياح', 'النفط', 'الغاز', 1],
 ];
 
-void main() {
-  runApp(MaterialApp(home: Directionality(textDirection: TextDirection.rtl, child: QuizApp())));
-}
+void main() => runApp(MaterialApp(home: Directionality(textDirection: TextDirection.rtl, child: QuizApp())));
 
 class QuizApp extends StatefulWidget {
   @override
@@ -32,15 +29,12 @@ class QuizApp extends StatefulWidget {
 
 class _QuizAppState extends State<QuizApp> {
   TextEditingController name = TextEditingController();
-  int number = -1; // -1 يعني شاشة الاسم
-  int score = 0;
+  int number = -1, score = 0; // -1 يعني شاشة الاسم
 
   void answer(int choice) async {
     if (choice == questions[number][5]) score++;
     if (number == questions.length - 1) {
-      // آخر سؤال: احفظ الاسم والعلامة في قاعدة البيانات
-      Database db = await openDatabase('timss.db', version: 1,
-          onCreate: (db, v) => db.execute('CREATE TABLE results (name TEXT, score INTEGER)'));
+      Database db = await openDatabase('timss.db', version: 1, onCreate: (db, v) => db.execute('CREATE TABLE results (name TEXT, score INTEGER)'));
       await db.insert('results', {'name': name.text, 'score': score});
     }
     setState(() => number++);
@@ -48,24 +42,16 @@ class _QuizAppState extends State<QuizApp> {
 
   @override
   Widget build(BuildContext context) {
-    Widget body;
+    List<Widget> body;
     if (number == -1) {
-      // شاشة الإدخال
-      body = Column(children: [
-        TextField(controller: name, decoration: InputDecoration(labelText: 'اسم الطالب')),
-        ElevatedButton(onPressed: () { if (name.text != '') setState(() => number = 0); }, child: Text('ابدأ')),
-      ]);
+      body = [TextField(controller: name, decoration: InputDecoration(labelText: 'اسم الطالب')),
+        ElevatedButton(onPressed: () => setState(() => number = name.text == '' ? -1 : 0), child: Text('ابدأ'))];
     } else if (number < questions.length) {
-      // شاشة السؤال
-      List q = questions[number];
-      body = Column(children: [
-        Text('سؤال ${number + 1}: ${q[0]}', style: TextStyle(fontSize: 22)),
-        for (int i = 0; i < 4; i++) ElevatedButton(onPressed: () => answer(i), child: Text(q[i + 1])),
-      ]);
+      body = [Text('سؤال ${number + 1}: ${questions[number][0]}', style: TextStyle(fontSize: 22)),
+        for (int i = 0; i < 4; i++) ElevatedButton(onPressed: () => answer(i), child: Text(questions[number][i + 1]))];
     } else {
-      // شاشة النتيجة
-      body = Text('${name.text}: علامتك $score من ${questions.length}', style: TextStyle(fontSize: 24));
+      body = [Text('${name.text}: علامتك $score من ${questions.length}', style: TextStyle(fontSize: 24))];
     }
-    return Scaffold(appBar: AppBar(title: Text('اختبار TIMSS')), body: Padding(padding: EdgeInsets.all(20), child: body));
+    return Scaffold(appBar: AppBar(title: Text('اختبار TIMSS')), body: Padding(padding: EdgeInsets.all(20), child: Column(children: body)));
   }
 }
