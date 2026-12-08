@@ -12,7 +12,7 @@ class Question {
   const Question(this.grade, this.subject, this.text, this.options, this.correct);
 }
 
-// أسئلة أصلية كتبها المطور بنمط TIMSS، وليست أسئلة رسمية.
+// أسئلة الاختبار
 final List<Question> bank = [
   // الصف الرابع - رياضيات
   Question(4, 'رياضيات', 'ما ناتج ${ltr('345 + 278')} ؟', ['613', '623', '633', '523'], 1),
@@ -131,7 +131,6 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 12),
             ElevatedButton(onPressed: () => start(8), child: const Text('ابدأ اختبار الصف الثامن')),
             const Spacer(),
-            const Text('الأسئلة أصلية بنمط TIMSS وليست أسئلة رسمية.', style: TextStyle(color: Colors.grey)),
           ]),
         ),
       );
