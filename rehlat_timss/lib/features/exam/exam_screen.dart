@@ -223,7 +223,7 @@ class _ExamScreenState extends State<ExamScreen> {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.card,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: AppColors.line, width: 2),
                       ),

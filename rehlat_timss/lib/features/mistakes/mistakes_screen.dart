@@ -423,7 +423,7 @@ class _RetryMistakeScreenState extends State<RetryMistakeScreen> {
                     child: BigButton(
                       label: 'رجوع',
                       color: AppColors.muted,
-                      darkColor: AppColors.ink,
+                      darkColor: AppColors.line,
                       onPressed: () => Navigator.pop(context, false),
                     ),
                   ),

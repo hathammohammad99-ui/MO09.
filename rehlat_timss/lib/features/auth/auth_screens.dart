@@ -76,9 +76,8 @@ class WelcomeScreen extends StatelessWidget {
                     BigButton(
                       label: 'لدي حساب',
                       icon: Icons.login_rounded,
-                      color: Colors.white,
-                      darkColor: const Color(0xFFBDB5F2),
-                      textColor: AppColors.primaryDark,
+                      color: AppColors.teal,
+                      darkColor: AppColors.tealDark,
                       onPressed: () => Navigator.push(
                         context,
                         MaterialPageRoute<void>(
@@ -399,10 +398,10 @@ class _GradeChoice extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            color: selected ? AppColors.primary : Colors.white,
+            color: selected ? AppColors.primary : AppColors.card,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: selected ? AppColors.primaryDark : AppColors.line,
+              color: selected ? AppColors.teal : AppColors.line,
               width: 2.5,
             ),
           ),
@@ -413,7 +412,7 @@ class _GradeChoice extends StatelessWidget {
                 style: tx(
                   34,
                   weight: 900,
-                  color: selected ? Colors.white : AppColors.primary,
+                  color: selected ? AppColors.ink : AppColors.primary,
                   height: 1.1,
                 ),
               ),
@@ -422,7 +421,7 @@ class _GradeChoice extends StatelessWidget {
                 style: tx(
                   16,
                   weight: 700,
-                  color: selected ? Colors.white : AppColors.ink,
+                  color: selected ? AppColors.ink : AppColors.text,
                 ),
               ),
             ],

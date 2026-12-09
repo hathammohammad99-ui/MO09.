@@ -35,10 +35,11 @@ class ModelBox extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFEAF2FF), Color(0xFFDDE8FF)],
+          colors: [Color(0xFF16205A), Color(0xFF080C26)],
         ),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.line, width: 2),
+        border: Border.all(color: AppColors.teal.withValues(alpha: 0.6), width: 2),
+        boxShadow: neonGlow(AppColors.teal, blur: 22, alpha: 0.25),
       ),
       clipBehavior: Clip.antiAlias,
       child: FutureBuilder<ModelCatalog>(
@@ -80,7 +81,7 @@ class ModelBox extends StatelessWidget {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.85),
+                      color: AppColors.ink.withValues(alpha: 0.7),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text(

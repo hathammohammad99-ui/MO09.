@@ -18,7 +18,7 @@ class SpaceBackground extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF1B1464), Color(0xFF3A2A9C), Color(0xFF6C4DF6)],
+          colors: [Color(0xFF040716), Color(0xFF150B45), Color(0xFF6A1FB5)],
         ),
       ),
       child: CustomPaint(painter: _StarsPainter(seed), child: child),

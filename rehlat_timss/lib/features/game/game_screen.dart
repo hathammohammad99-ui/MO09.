@@ -172,8 +172,10 @@ class _GameScreenState extends State<GameScreen> {
                       Expanded(
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: AppColors.card,
                             borderRadius: BorderRadius.circular(26),
+                            border: Border.all(color: AppColors.teal, width: 2),
+                            boxShadow: neonGlow(AppColors.teal, blur: 24, alpha: 0.3),
                           ),
                           padding: const EdgeInsets.all(16),
                           child: SingleChildScrollView(

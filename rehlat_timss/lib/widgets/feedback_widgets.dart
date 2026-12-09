@@ -182,7 +182,7 @@ class _CoachSectionState extends State<CoachSection> {
       );
     }
     return AppCard(
-      color: const Color(0xFFF1EDFF),
+      color: AppColors.cardAlt,
       border: AppColors.primary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

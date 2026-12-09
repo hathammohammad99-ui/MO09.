@@ -175,7 +175,7 @@ class _LabModelScreenState extends State<LabModelScreen> {
                   : AppCard(
                       key: ValueKey(part.n),
                       border: AppColors.primary,
-                      color: const Color(0xFFF6F3FF),
+                      color: AppColors.cardAlt,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -189,7 +189,7 @@ class _LabModelScreenState extends State<LabModelScreen> {
                                   style: tx(
                                     16,
                                     weight: 800,
-                                    color: Colors.white,
+                                    color: AppColors.ink,
                                     height: 1.1,
                                   ),
                                 ),
@@ -224,11 +224,12 @@ class _LabModelScreenState extends State<LabModelScreen> {
                       style: tx(
                         15,
                         weight: 700,
-                        color: p.n == _selected ? Colors.white : AppColors.ink,
+                        color: p.n == _selected ? AppColors.ink : AppColors.text,
                       ),
                     ),
-                    selectedColor: AppColors.primary,
-                    backgroundColor: Colors.white,
+                    selectedColor: AppColors.teal,
+                    backgroundColor: AppColors.card,
+                    side: const BorderSide(color: AppColors.line),
                     showCheckmark: false,
                     onSelected: (_) => setState(() => _selected = p.n),
                   ),

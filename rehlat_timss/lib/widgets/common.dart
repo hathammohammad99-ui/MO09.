@@ -13,7 +13,7 @@ class BigButton extends StatefulWidget {
     this.icon,
     this.loading = false,
     this.expand = true,
-    this.textColor = Colors.white,
+    this.textColor = AppColors.ink,
     this.height = 58,
   });
 
@@ -38,7 +38,7 @@ class _BigButtonState extends State<BigButton> {
   Widget build(BuildContext context) {
     final enabled = widget.onPressed != null && !widget.loading;
     final face = enabled ? widget.color : AppColors.line;
-    final edge = enabled ? widget.darkColor : const Color(0xFFCFCBE6);
+    final edge = enabled ? widget.darkColor : AppColors.cardAlt;
     final fg = enabled ? widget.textColor : AppColors.muted;
     final lift = _down || !enabled ? 0.0 : 5.0;
     return Semantics(
@@ -60,7 +60,15 @@ class _BigButtonState extends State<BigButton> {
           decoration: BoxDecoration(
             color: face,
             borderRadius: BorderRadius.circular(18),
-            boxShadow: [BoxShadow(color: edge, offset: Offset(0, lift))],
+            boxShadow: [
+              BoxShadow(color: edge, offset: Offset(0, lift)),
+              if (enabled)
+                BoxShadow(
+                  color: widget.color.withValues(alpha: _down ? 0.25 : 0.5),
+                  blurRadius: 22,
+                  offset: Offset(0, lift + 2),
+                ),
+            ],
           ),
           child: Row(
             mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
@@ -93,14 +101,14 @@ class _BigButtonState extends State<BigButton> {
   }
 }
 
-/// بطاقة بيضاء مدورة بظل ناعم.
+/// بطاقة داكنة مدورة بحدود وتوهج نيون خفيف.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(18),
     this.onTap,
-    this.color = Colors.white,
+    this.color = AppColors.card,
     this.border,
   });
 
@@ -118,11 +126,11 @@ class AppCard extends StatelessWidget {
         color: color,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: border ?? AppColors.line, width: 2),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: Color(0x146C4DF6),
-            blurRadius: 14,
-            offset: Offset(0, 6),
+            color: (border ?? AppColors.primary).withValues(alpha: 0.16),
+            blurRadius: 18,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -213,7 +221,7 @@ class LoadingView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const CircularProgressIndicator(strokeWidth: 5),
+          const CircularProgressIndicator(strokeWidth: 5, color: AppColors.teal),
           const SizedBox(height: 16),
           Text(label, style: tx(17, color: AppColors.muted)),
         ],
@@ -327,7 +335,7 @@ class PageShell extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFEDE9FF), AppColors.bg],
+          colors: [Color(0xFF14104A), AppColors.bg],
         ),
       ),
       child: SafeArea(

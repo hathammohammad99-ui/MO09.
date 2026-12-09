@@ -130,7 +130,7 @@ class _StudentHomeState extends State<StudentHome> {
                       label: 'علوم',
                       icon: Icons.science_rounded,
                       color: AppColors.pink,
-                      darkColor: const Color(0xFFD64679),
+                      darkColor: const Color(0xFFA0188A),
                       onPressed: () => launchExam(context, 'science'),
                     ),
                   ),
@@ -326,7 +326,7 @@ class _RepeatedErrors extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppCard(
-      color: const Color(0xFFFFF4E0),
+      color: const Color(0xFF2A1B0E),
       border: AppColors.orange,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -430,7 +430,7 @@ class _Tile extends StatelessWidget {
                 ),
                 child: Text(
                   '$badge',
-                  style: tx(14, weight: 800, color: Colors.white, height: 1.2),
+                  style: tx(14, weight: 800, color: AppColors.ink, height: 1.2),
                 ),
               ),
             ),

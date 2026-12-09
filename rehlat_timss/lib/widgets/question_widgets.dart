@@ -166,27 +166,27 @@ class _Choice extends StatelessWidget {
     final (border, fill, badge, badgeText) = switch (state) {
       _ChoiceState.idle => (
         AppColors.line,
-        Colors.white,
-        AppColors.line,
+        AppColors.card,
+        AppColors.cardAlt,
         AppColors.muted,
       ),
       _ChoiceState.selected => (
-        AppColors.primary,
-        const Color(0xFFF1EDFF),
-        AppColors.primary,
-        Colors.white,
+        AppColors.teal,
+        const Color(0xFF0B2D47),
+        AppColors.teal,
+        AppColors.ink,
       ),
       _ChoiceState.correct => (
         AppColors.green,
-        const Color(0xFFE6F8EE),
+        const Color(0xFF0A3320),
         AppColors.green,
-        Colors.white,
+        AppColors.ink,
       ),
       _ChoiceState.wrong => (
         AppColors.red,
-        const Color(0xFFFDEBEA),
+        const Color(0xFF3A1020),
         AppColors.red,
-        Colors.white,
+        AppColors.ink,
       ),
     };
     return Semantics(
@@ -202,6 +202,7 @@ class _Choice extends StatelessWidget {
             color: fill,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: border, width: 2.5),
+            boxShadow: state == _ChoiceState.idle ? null : neonGlow(border, blur: 16, alpha: 0.4),
           ),
           child: Row(
             children: [
@@ -211,9 +212,9 @@ class _Choice extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: badge, shape: BoxShape.circle),
                 child: state == _ChoiceState.correct
-                    ? const Icon(Icons.check_rounded, color: Colors.white)
+                    ? const Icon(Icons.check_rounded, color: AppColors.ink)
                     : state == _ChoiceState.wrong
-                    ? const Icon(Icons.close_rounded, color: Colors.white)
+                    ? const Icon(Icons.close_rounded, color: AppColors.ink)
                     : Text(
                         letter,
                         style: tx(

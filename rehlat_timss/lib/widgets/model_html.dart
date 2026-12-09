@@ -18,11 +18,11 @@ String hotspotsHtml(ModelInfo info) {
 }
 
 const String hotspotCss = '''
-.hs{width:30px;height:30px;border-radius:50%;border:3px solid #6C4DF6;background:#fff;color:#6C4DF6;
+.hs{width:30px;height:30px;border-radius:50%;border:3px solid #00E5FF;background:#050816;color:#00E5FF;
 font:700 15px Cairo,Arial,sans-serif;display:flex;align-items:center;justify-content:center;
-box-shadow:0 3px 8px rgba(0,0,0,.35);cursor:pointer;padding:0;transition:transform .15s,background .15s;}
+box-shadow:0 0 12px rgba(0,229,255,.7);cursor:pointer;padding:0;transition:transform .15s,background .15s;}
 .hs:hover{transform:scale(1.15);}
-.hs.sel{background:#6C4DF6;color:#fff;transform:scale(1.3);}
+.hs.sel{background:#00E5FF;color:#050816;transform:scale(1.3);box-shadow:0 0 18px rgba(0,229,255,.95);}
 .hs[data-visible]{opacity:1;}
 ''';
 

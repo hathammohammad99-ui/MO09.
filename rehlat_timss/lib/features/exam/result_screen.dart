@@ -262,7 +262,7 @@ class _TimeHeatmap extends StatelessWidget {
                           style: tx(
                             17,
                             weight: 800,
-                            color: i.answered ? Colors.white : AppColors.muted,
+                            color: i.answered ? AppColors.ink : AppColors.muted,
                             height: 1.1,
                           ),
                         ),
@@ -272,7 +272,7 @@ class _TimeHeatmap extends StatelessWidget {
                             style: tx(
                               10,
                               weight: 600,
-                              color: Colors.white,
+                              color: AppColors.ink,
                               height: 1.1,
                             ),
                           ),
