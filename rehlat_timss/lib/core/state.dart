@@ -11,9 +11,7 @@ enum SessionStatus { loading, signedOut, student, teacher, error }
 
 /// حالة التطبيق العامة: من هو المستخدم الحالي ولوحته.
 class AppState extends ChangeNotifier {
-  AppState(Api api)
-      : _api = api,
-        repo = Repo(api) {
+  AppState(Api api) : _api = api, repo = Repo(api) {
     _sub = api.authChanges.listen((_) => refresh());
   }
 
@@ -87,7 +85,11 @@ class AppState extends ChangeNotifier {
   }
 
   /// تسجيل دخول مع التحقق من الدور: شاشة الطالب لا تدخل المعلم والعكس.
-  Future<void> login(String email, String password, {required bool teacher}) async {
+  Future<void> login(
+    String email,
+    String password, {
+    required bool teacher,
+  }) async {
     _paused = true;
     try {
       await _api.signIn(email, password);
@@ -95,7 +97,11 @@ class AppState extends ChangeNotifier {
       final ok = teacher ? r.role == 'teacher' : r.role == 'student';
       if (!ok) {
         await _api.signOut();
-        throw AppException(teacher ? 'هذا الحساب ليس حساب معلم.' : 'هذا حساب معلم. استعمل زر دخول المعلم.');
+        throw AppException(
+          teacher
+              ? 'هذا الحساب ليس حساب معلم.'
+              : 'هذا حساب معلم. استعمل زر دخول المعلم.',
+        );
       }
     } finally {
       _paused = false;

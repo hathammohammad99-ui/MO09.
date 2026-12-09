@@ -28,10 +28,15 @@ String arabicError(Object e) {
     if (code == 'weak_password' || m.contains('password')) {
       return 'كلمة السر ضعيفة. استعمل 6 أحرف أو أرقام على الأقل.';
     }
-    if (code == 'over_email_send_rate_limit' || code == 'over_request_rate_limit' || m.contains('rate limit') || m.contains('too many')) {
+    if (code == 'over_email_send_rate_limit' ||
+        code == 'over_request_rate_limit' ||
+        m.contains('rate limit') ||
+        m.contains('too many')) {
       return 'محاولات كثيرة. انتظر دقيقة ثم أعد المحاولة.';
     }
-    if (code == 'otp_expired' || m.contains('expired') || m.contains('invalid') && m.contains('token')) {
+    if (code == 'otp_expired' ||
+        m.contains('expired') ||
+        m.contains('invalid') && m.contains('token')) {
       return 'الكود غير صحيح أو انتهت صلاحيته. اطلب كودا جديدا.';
     }
     if (m.contains('database error saving new user')) {
@@ -65,7 +70,11 @@ String arabicError(Object e) {
   }
   if (e is TimeoutException) return 'الاتصال بطيء. حاول مرة أخرى.';
   final s = e.toString().toLowerCase();
-  if (s.contains('socket') || s.contains('clientexception') || s.contains('failed host lookup') || s.contains('connection') || s.contains('xmlhttprequest')) {
+  if (s.contains('socket') ||
+      s.contains('clientexception') ||
+      s.contains('failed host lookup') ||
+      s.contains('connection') ||
+      s.contains('xmlhttprequest')) {
     return 'لا يوجد اتصال بالإنترنت. تأكد من الشبكة وحاول مرة أخرى.';
   }
   return 'حدث خطأ غير متوقع. حاول مرة أخرى.';

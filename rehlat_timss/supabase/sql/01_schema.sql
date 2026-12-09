@@ -837,6 +837,7 @@ begin
                'type', q.type,
                'prompt', q.prompt,
                'answered', a.id is not null,
+               'answer_id', a.id,
                'is_correct', a.is_correct,
                'points', a.points,
                'max_points', q.points,

@@ -36,7 +36,11 @@ class _StarsPainter extends CustomPainter {
     final p = Paint()..color = Colors.white;
     for (var i = 0; i < 70; i++) {
       p.color = Colors.white.withValues(alpha: 0.3 + r.nextDouble() * 0.7);
-      canvas.drawCircle(Offset(r.nextDouble() * size.width, r.nextDouble() * size.height), 0.8 + r.nextDouble() * 1.8, p);
+      canvas.drawCircle(
+        Offset(r.nextDouble() * size.width, r.nextDouble() * size.height),
+        0.8 + r.nextDouble() * 1.8,
+        p,
+      );
     }
   }
 
@@ -53,7 +57,11 @@ class Mascot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(width: size, height: size * 1.25, child: CustomPaint(painter: _RocketPainter(mood)));
+    return SizedBox(
+      width: size,
+      height: size * 1.25,
+      child: CustomPaint(painter: _RocketPainter(mood)),
+    );
   }
 }
 
@@ -98,20 +106,37 @@ class _RocketPainter extends CustomPainter {
     // الجسم
     final body = Path()
       ..moveTo(cx, h * 0.02)
-      ..cubicTo(cx + w * 0.42, h * 0.2, cx + w * 0.3, h * 0.62, cx + w * 0.22, h * 0.8)
+      ..cubicTo(
+        cx + w * 0.42,
+        h * 0.2,
+        cx + w * 0.3,
+        h * 0.62,
+        cx + w * 0.22,
+        h * 0.8,
+      )
       ..lineTo(cx - w * 0.22, h * 0.8)
       ..cubicTo(cx - w * 0.3, h * 0.62, cx - w * 0.42, h * 0.2, cx, h * 0.02)
       ..close();
     canvas.drawPath(body, Paint()..color = Colors.white);
-    canvas.drawPath(body, Paint()
-      ..color = AppColors.primaryDark
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.035);
+    canvas.drawPath(
+      body,
+      Paint()
+        ..color = AppColors.primaryDark
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.035,
+    );
 
     // رأس ملون
     final cap = Path()
       ..moveTo(cx, h * 0.02)
-      ..cubicTo(cx + w * 0.2, h * 0.09, cx + w * 0.3, h * 0.17, cx + w * 0.32, h * 0.24)
+      ..cubicTo(
+        cx + w * 0.2,
+        h * 0.09,
+        cx + w * 0.3,
+        h * 0.17,
+        cx + w * 0.32,
+        h * 0.24,
+      )
       ..lineTo(cx - w * 0.32, h * 0.24)
       ..cubicTo(cx - w * 0.3, h * 0.17, cx - w * 0.2, h * 0.09, cx, h * 0.02)
       ..close();
@@ -134,18 +159,36 @@ class _RocketPainter extends CustomPainter {
       case MascotMood.happy:
         m
           ..moveTo(win.dx - w * 0.06, win.dy + w * 0.045)
-          ..quadraticBezierTo(win.dx, win.dy + w * 0.11, win.dx + w * 0.06, win.dy + w * 0.045);
+          ..quadraticBezierTo(
+            win.dx,
+            win.dy + w * 0.11,
+            win.dx + w * 0.06,
+            win.dy + w * 0.045,
+          );
       case MascotMood.cheer:
         m
           ..moveTo(win.dx - w * 0.07, win.dy + w * 0.04)
-          ..quadraticBezierTo(win.dx, win.dy + w * 0.15, win.dx + w * 0.07, win.dy + w * 0.04)
+          ..quadraticBezierTo(
+            win.dx,
+            win.dy + w * 0.15,
+            win.dx + w * 0.07,
+            win.dy + w * 0.04,
+          )
           ..close();
       case MascotMood.sad:
         m
           ..moveTo(win.dx - w * 0.06, win.dy + w * 0.09)
-          ..quadraticBezierTo(win.dx, win.dy + w * 0.04, win.dx + w * 0.06, win.dy + w * 0.09);
+          ..quadraticBezierTo(
+            win.dx,
+            win.dy + w * 0.04,
+            win.dx + w * 0.06,
+            win.dy + w * 0.09,
+          );
     }
-    canvas.drawPath(m, mood == MascotMood.cheer ? (Paint()..color = AppColors.night) : mouth);
+    canvas.drawPath(
+      m,
+      mood == MascotMood.cheer ? (Paint()..color = AppColors.night) : mouth,
+    );
     // خدود
     final cheek = Paint()..color = AppColors.pink.withValues(alpha: 0.55);
     canvas.drawCircle(win + Offset(-w * 0.115, w * 0.04), w * 0.028, cheek);
@@ -163,7 +206,8 @@ class StarRating extends StatelessWidget {
   final double percent;
   final double size;
 
-  int get stars => percent >= 85 ? 3 : (percent >= 60 ? 2 : (percent >= 30 ? 1 : 0));
+  int get stars =>
+      percent >= 85 ? 3 : (percent >= 60 ? 2 : (percent >= 30 ? 1 : 0));
 
   @override
   Widget build(BuildContext context) {

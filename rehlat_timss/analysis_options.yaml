@@ -14,3 +14,4 @@ linter:
   rules:
     prefer_const_constructors: true
     avoid_print: true
+    curly_braces_in_flow_control_structures: false

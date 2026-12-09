@@ -45,7 +45,10 @@ class _ExamScreenState extends State<ExamScreen> {
   void initState() {
     super.initState();
     _text.addListener(() => setState(() {}));
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _seconds.value = (_watch.elapsedMilliseconds / 1000).floor());
+    _ticker = Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => _seconds.value = (_watch.elapsedMilliseconds / 1000).floor(),
+    );
   }
 
   @override
@@ -76,7 +79,12 @@ class _ExamScreenState extends State<ExamScreen> {
     setState(() => _phase = _Phase.submitting);
     final repo = AppScope.read(context).repo;
     try {
-      final r = await repo.submitAnswer(attemptId: widget.session.attemptId, questionId: _q.id, answer: a, timeMs: timeMs);
+      final r = await repo.submitAnswer(
+        attemptId: widget.session.attemptId,
+        questionId: _q.id,
+        answer: a,
+        timeMs: timeMs,
+      );
       if (!mounted) return;
       _result = r;
       if (r.pending) {
@@ -138,9 +146,13 @@ class _ExamScreenState extends State<ExamScreen> {
     setState(() => _finishing = true);
     final nav = Navigator.of(context);
     try {
-      final summary = await AppScope.read(context).repo.finishAttempt(widget.session.attemptId);
+      final summary = await AppScope.read(
+        context,
+      ).repo.finishAttempt(widget.session.attemptId);
       if (!mounted) return;
-      nav.pushReplacement(MaterialPageRoute<void>(builder: (_) => ResultScreen(summary: summary)));
+      nav.pushReplacement(
+        MaterialPageRoute<void>(builder: (_) => ResultScreen(summary: summary)),
+      );
     } catch (e) {
       if (mounted) {
         setState(() => _finishing = false);
@@ -175,27 +187,60 @@ class _ExamScreenState extends State<ExamScreen> {
             children: [
               Row(
                 children: [
-                  IconButton(onPressed: _confirmExit, tooltip: 'خروج', icon: const Icon(Icons.close_rounded, size: 28)),
+                  IconButton(
+                    onPressed: _confirmExit,
+                    tooltip: 'خروج',
+                    icon: const Icon(Icons.close_rounded, size: 28),
+                  ),
                   Expanded(
                     child: Column(
                       children: [
-                        Text('سؤال ${_index + 1} من $total', style: tx(15, weight: 700, color: AppColors.muted)),
+                        Text(
+                          'سؤال ${_index + 1} من $total',
+                          style: tx(15, weight: 700, color: AppColors.muted),
+                        ),
                         const SizedBox(height: 4),
-                        BarMeter(value: (_index + (_phase == _Phase.answering || _phase == _Phase.submitting ? 0 : 1)) / total, color: AppColors.teal, height: 12),
+                        BarMeter(
+                          value:
+                              (_index +
+                                  (_phase == _Phase.answering ||
+                                          _phase == _Phase.submitting
+                                      ? 0
+                                      : 1)) /
+                              total,
+                          color: AppColors.teal,
+                          height: 12,
+                        ),
                       ],
                     ),
                   ),
                   const SizedBox(width: 12),
                   ValueListenableBuilder<int>(
                     valueListenable: _seconds,
-                    builder: (_, s, __) => Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.line, width: 2)),
-                      child: Row(children: [
-                        const Icon(Icons.timer_rounded, size: 18, color: AppColors.muted),
-                        const SizedBox(width: 4),
-                        Text('${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}', style: tx(15, weight: 800, height: 1.2)),
-                      ]),
+                    builder: (_, s, _) => Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: AppColors.line, width: 2),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.timer_rounded,
+                            size: 18,
+                            color: AppColors.muted,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '${(s ~/ 60).toString().padLeft(2, '0')}:${(s % 60).toString().padLeft(2, '0')}',
+                            style: tx(15, weight: 800, height: 1.2),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -213,7 +258,9 @@ class _ExamScreenState extends State<ExamScreen> {
                         onSelect: (i) => setState(() => _selected = i),
                         controller: _text,
                         locked: locked,
-                        correctIndex: _phase == _Phase.feedback ? _result?.correctIndex : null,
+                        correctIndex: _phase == _Phase.feedback
+                            ? _result?.correctIndex
+                            : null,
                       ),
                       const SizedBox(height: 16),
                       _feedback(),
@@ -240,7 +287,11 @@ class _ExamScreenState extends State<ExamScreen> {
         return const AppCard(
           child: Row(
             children: [
-              SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 4)),
+              SizedBox(
+                width: 28,
+                height: 28,
+                child: CircularProgressIndicator(strokeWidth: 4),
+              ),
               SizedBox(width: 14),
               Expanded(child: Text('المصحح الذكي يقرأ إجابتك الآن...')),
             ],
@@ -254,9 +305,19 @@ class _ExamScreenState extends State<ExamScreen> {
             children: [
               Text(_gradeError ?? 'تعذر التصحيح.', style: tx(16)),
               const SizedBox(height: 4),
-              Text('إجابتك محفوظة. تستطيع إعادة المحاولة الآن أو المتابعة وتصحيحها لاحقا من صفحة النتيجة.', style: tx(14, color: AppColors.muted)),
+              Text(
+                'إجابتك محفوظة. تستطيع إعادة المحاولة الآن أو المتابعة وتصحيحها لاحقا من صفحة النتيجة.',
+                style: tx(14, color: AppColors.muted),
+              ),
               const SizedBox(height: 10),
-              BigButton(label: 'أعد التصحيح', icon: Icons.refresh_rounded, color: AppColors.orange, darkColor: const Color(0xFFCC6A1F), height: 48, onPressed: _runGrading),
+              BigButton(
+                label: 'أعد التصحيح',
+                icon: Icons.refresh_rounded,
+                color: AppColors.orange,
+                darkColor: const Color(0xFFCC6A1F),
+                height: 48,
+                onPressed: _runGrading,
+              ),
             ],
           ),
         );
@@ -290,7 +351,11 @@ class _ExamScreenState extends State<ExamScreen> {
           onPressed: _answer == null ? null : _submit,
         );
       case _Phase.grading:
-        return const BigButton(label: 'جاري التصحيح...', onPressed: null, loading: true);
+        return const BigButton(
+          label: 'جاري التصحيح...',
+          onPressed: null,
+          loading: true,
+        );
       default:
         return BigButton(
           label: _isLast ? 'إنهاء الامتحان' : 'السؤال التالي',
@@ -323,20 +388,39 @@ class _AnswerFeedback extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Mascot(size: 44, mood: ok ? MascotMood.cheer : MascotMood.sad),
+                  Mascot(
+                    size: 44,
+                    mood: ok ? MascotMood.cheer : MascotMood.sad,
+                  ),
                   const SizedBox(width: 12),
-                  Expanded(child: Text(ok ? 'أحسنت! إجابة صحيحة' : 'ليست الإجابة الصحيحة', style: tx(21, weight: 800, color: color))),
-                  if (result.xp > 0) Pill('+${result.xp}', color: AppColors.yellowDark, icon: Icons.bolt_rounded),
+                  Expanded(
+                    child: Text(
+                      ok ? 'أحسنت! إجابة صحيحة' : 'ليست الإجابة الصحيحة',
+                      style: tx(21, weight: 800, color: color),
+                    ),
+                  ),
+                  if (result.xp > 0)
+                    Pill(
+                      '+${result.xp}',
+                      color: AppColors.yellowDark,
+                      icon: Icons.bolt_rounded,
+                    ),
                 ],
               ),
               if (!ok && result.correctAnswerText != null) ...[
                 const SizedBox(height: 12),
-                Text('الإجابة الصحيحة', style: tx(14, weight: 700, color: AppColors.muted)),
+                Text(
+                  'الإجابة الصحيحة',
+                  style: tx(14, weight: 700, color: AppColors.muted),
+                ),
                 MathText(result.correctAnswerText!, style: tx(19, weight: 800)),
               ],
               if (result.explanation != null) ...[
                 const SizedBox(height: 12),
-                Text('الشرح', style: tx(14, weight: 700, color: AppColors.muted)),
+                Text(
+                  'الشرح',
+                  style: tx(14, weight: 700, color: AppColors.muted),
+                ),
                 MathText(result.explanation!, style: tx(17)),
               ],
             ],

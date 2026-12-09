@@ -1,7 +1,9 @@
-/// فحص مدخلات التسجيل. ترجع null إذا كانت القيمة سليمة، وإلا رسالة عربية.
+// فحص مدخلات التسجيل. ترجع null إذا كانت القيمة سليمة، وإلا رسالة عربية.
 
 final RegExp _word = RegExp(r"^[\p{L}\p{M}][\p{L}\p{M}'’\-]*$", unicode: true);
-final RegExp _email = RegExp(r'^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$');
+final RegExp _email = RegExp(
+  r'^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$',
+);
 
 String normalizeName(String v) => v.trim().replaceAll(RegExp(r'\s+'), ' ');
 
@@ -9,8 +11,10 @@ String? validateFullName(String? v) {
   final name = normalizeName(v ?? '');
   if (name.isEmpty) return 'اكتب اسمك الثلاثي.';
   final words = name.split(' ');
-  if (words.length < 3) return 'اكتب الاسم الثلاثي كاملا: اسمك واسم أبيك واسم جدك.';
-  if (words.any((w) => w.length < 2 || !_word.hasMatch(w))) return 'الاسم يجب أن يحتوي على حروف فقط.';
+  if (words.length < 3)
+    return 'اكتب الاسم الثلاثي كاملا: اسمك واسم أبيك واسم جدك.';
+  if (words.any((w) => w.length < 2 || !_word.hasMatch(w)))
+    return 'الاسم يجب أن يحتوي على حروف فقط.';
   if (name.length > 100) return 'الاسم طويل جدا.';
   return null;
 }
@@ -39,6 +43,7 @@ String? validatePassword(String? v) {
 
 String? validateCode(String? v) {
   final s = (v ?? '').trim();
-  if (!RegExp(r'^\d{6,8}$').hasMatch(s)) return 'الكود أرقام فقط، من 6 إلى 8 أرقام.';
+  if (!RegExp(r'^\d{6,8}$').hasMatch(s))
+    return 'الكود أرقام فقط، من 6 إلى 8 أرقام.';
   return null;
 }

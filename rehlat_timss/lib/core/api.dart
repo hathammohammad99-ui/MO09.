@@ -73,7 +73,11 @@ class SupabaseApi implements Api {
 
   @override
   Future<void> confirmSignup(String email, String code) async {
-    await _client.auth.verifyOTP(email: email, token: code, type: OtpType.signup);
+    await _client.auth.verifyOTP(
+      email: email,
+      token: code,
+      type: OtpType.signup,
+    );
   }
 
   @override
@@ -90,11 +94,20 @@ class SupabaseApi implements Api {
   Future<void> signOut() => _client.auth.signOut();
 
   @override
-  Future<void> sendRecovery(String email) => _client.auth.resetPasswordForEmail(email);
+  Future<void> sendRecovery(String email) =>
+      _client.auth.resetPasswordForEmail(email);
 
   @override
-  Future<void> resetPassword(String email, String code, String newPassword) async {
-    await _client.auth.verifyOTP(email: email, token: code, type: OtpType.recovery);
+  Future<void> resetPassword(
+    String email,
+    String code,
+    String newPassword,
+  ) async {
+    await _client.auth.verifyOTP(
+      email: email,
+      token: code,
+      type: OtpType.recovery,
+    );
     await _client.auth.updateUser(UserAttributes(password: newPassword));
     await _client.auth.signOut();
   }
@@ -105,7 +118,10 @@ class SupabaseApi implements Api {
   }
 
   @override
-  Future<Map<String, dynamic>> ai(String function, Map<String, dynamic> body) async {
+  Future<Map<String, dynamic>> ai(
+    String function,
+    Map<String, dynamic> body,
+  ) async {
     try {
       final res = await _client.functions
           .invoke(function, body: body)

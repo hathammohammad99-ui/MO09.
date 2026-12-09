@@ -8,9 +8,11 @@ String hotspotsHtml(ModelInfo info) {
   for (final p in info.parts) {
     final pos = p.pos.join(' ');
     final nrm = p.normal.join(' ');
-    b.writeln('<button class="hs" slot="hotspot-${p.n}" data-position="$pos" '
-        'data-normal="$nrm" data-visibility-attribute="visible" '
-        'data-part="${p.n}" aria-label="${const HtmlEscape().convert(p.name)}">${p.n}</button>');
+    b.writeln(
+      '<button class="hs" slot="hotspot-${p.n}" data-position="$pos" '
+      'data-normal="$nrm" data-visibility-attribute="visible" '
+      'data-part="${p.n}" aria-label="${const HtmlEscape().convert(p.name)}">${p.n}</button>',
+    );
   }
   return b.toString();
 }

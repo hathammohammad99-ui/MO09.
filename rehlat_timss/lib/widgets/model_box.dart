@@ -45,7 +45,12 @@ class ModelBox extends StatelessWidget {
         future: ModelCatalog.load(),
         builder: (context, snap) {
           if (snap.hasError) {
-            return const Center(child: Text('تعذر تحميل المجسم', style: TextStyle(color: AppColors.muted)));
+            return const Center(
+              child: Text(
+                'تعذر تحميل المجسم',
+                style: TextStyle(color: AppColors.muted),
+              ),
+            );
           }
           final info = snap.data?[modelKey];
           if (info == null) {
@@ -56,7 +61,10 @@ class ModelBox extends StatelessWidget {
               Positioned.fill(
                 child: buildPlatformViewer(
                   info: info,
-                  showHotspots: hotspots && info.parts.isNotEmpty && (!examMode || info.examHotspots == 'numbers'),
+                  showHotspots:
+                      hotspots &&
+                      info.parts.isNotEmpty &&
+                      (!examMode || info.examHotspots == 'numbers'),
                   autoRotate: autoRotate,
                   selected: selected,
                   onPartTap: onPartTap,
@@ -67,12 +75,18 @@ class ModelBox extends StatelessWidget {
                 right: 12,
                 child: IgnorePointer(
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.85),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Text('اسحب لتدوير المجسم', style: TextStyle(fontSize: 12, color: AppColors.muted)),
+                    child: const Text(
+                      'اسحب لتدوير المجسم',
+                      style: TextStyle(fontSize: 12, color: AppColors.muted),
+                    ),
                   ),
                 ),
               ),

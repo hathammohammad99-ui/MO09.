@@ -19,12 +19,12 @@ class PartInfo {
   final List<double> normal;
 
   factory PartInfo.fromJson(Map<String, dynamic> j) => PartInfo(
-        n: j['n'] as int,
-        name: j['name'] as String,
-        info: j['info'] as String,
-        pos: (j['pos'] as List).map((e) => (e as num).toDouble()).toList(),
-        normal: (j['normal'] as List).map((e) => (e as num).toDouble()).toList(),
-      );
+    n: j['n'] as int,
+    name: j['name'] as String,
+    info: j['info'] as String,
+    pos: (j['pos'] as List).map((e) => (e as num).toDouble()).toList(),
+    normal: (j['normal'] as List).map((e) => (e as num).toDouble()).toList(),
+  );
 }
 
 /// وصف مجسم: عنوانه وأجزاؤه وزاوية الكاميرا الابتدائية.
@@ -50,15 +50,15 @@ class ModelInfo {
   String get assetPath => 'assets/models/$key.glb';
 
   factory ModelInfo.fromJson(String key, Map<String, dynamic> j) => ModelInfo(
-        key: key,
-        title: j['title'] as String,
-        examHotspots: j['exam_hotspots'] as String,
-        parts: (j['parts'] as List)
-            .map((e) => PartInfo.fromJson(e as Map<String, dynamic>))
-            .toList(),
-        orbit: j['orbit'] as String,
-        fov: j['fov'] as String,
-      );
+    key: key,
+    title: j['title'] as String,
+    examHotspots: j['exam_hotspots'] as String,
+    parts: (j['parts'] as List)
+        .map((e) => PartInfo.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    orbit: j['orbit'] as String,
+    fov: j['fov'] as String,
+  );
 }
 
 /// يحمل models.json مرة واحدة ويحتفظ به.

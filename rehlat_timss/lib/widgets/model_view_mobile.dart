@@ -48,14 +48,18 @@ class _MobileViewerState extends State<_MobileViewer> {
   void didUpdateWidget(covariant _MobileViewer old) {
     super.didUpdateWidget(old);
     if (old.selected != widget.selected && widget.selected != null) {
-      _controller?.runJavaScript('window.__selectPart && window.__selectPart(${widget.selected});');
+      _controller?.runJavaScript(
+        'window.__selectPart && window.__selectPart(${widget.selected});',
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return ModelViewer(
-      key: ValueKey('${widget.info.key}-${widget.showHotspots}-${widget.autoRotate}'),
+      key: ValueKey(
+        '${widget.info.key}-${widget.showHotspots}-${widget.autoRotate}',
+      ),
       src: widget.info.assetPath,
       alt: widget.info.title,
       ar: false,
@@ -69,14 +73,19 @@ class _MobileViewerState extends State<_MobileViewer> {
       shadowIntensity: 0.7,
       exposure: 1.05,
       backgroundColor: const Color(0x00000000),
-      innerModelViewerHtml: widget.showHotspots ? hotspotsHtml(widget.info) : null,
+      innerModelViewerHtml: widget.showHotspots
+          ? hotspotsHtml(widget.info)
+          : null,
       relatedCss: hotspotCss,
       relatedJs: widget.showHotspots ? hotspotJs : null,
       javascriptChannels: {
-        JavascriptChannel('PartTap', onMessageReceived: (m) {
-          final n = int.tryParse(m.message);
-          if (n != null) widget.onPartTap?.call(n);
-        }),
+        JavascriptChannel(
+          'PartTap',
+          onMessageReceived: (m) {
+            final n = int.tryParse(m.message);
+            if (n != null) widget.onPartTap?.call(n);
+          },
+        ),
       },
       onWebViewCreated: (c) => _controller = c,
     );

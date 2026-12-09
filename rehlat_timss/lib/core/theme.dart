@@ -24,14 +24,19 @@ class AppColors {
 
 FontVariation _w(int w) => FontVariation('wght', w.toDouble());
 
-TextStyle tx(double size, {int weight = 500, Color color = AppColors.ink, double height = 1.5}) => TextStyle(
-      fontFamily: 'Cairo',
-      fontSize: size,
-      color: color,
-      height: height,
-      fontWeight: FontWeight.values[((weight ~/ 100) - 1).clamp(0, 8)],
-      fontVariations: [_w(weight)],
-    );
+TextStyle tx(
+  double size, {
+  int weight = 500,
+  Color color = AppColors.ink,
+  double height = 1.5,
+}) => TextStyle(
+  fontFamily: 'Cairo',
+  fontSize: size,
+  color: color,
+  height: height,
+  fontWeight: FontWeight.values[((weight ~/ 100) - 1).clamp(0, 8)],
+  fontVariations: [_w(weight)],
+);
 
 ThemeData buildTheme() {
   final scheme = ColorScheme.fromSeed(

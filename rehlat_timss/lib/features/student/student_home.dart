@@ -19,15 +19,22 @@ Future<void> launchExam(BuildContext context, String subject) async {
   showDialog<void>(
     context: context,
     barrierDismissible: false,
-    builder: (_) => const PopScope(canPop: false, child: Center(child: CircularProgressIndicator())),
+    builder: (_) => const PopScope(
+      canPop: false,
+      child: Center(child: CircularProgressIndicator()),
+    ),
   );
   try {
     final session = await app.repo.startExam(subject);
     nav.pop();
     if (subject == 'game') {
-      await nav.push(MaterialPageRoute<void>(builder: (_) => GameScreen(session: session)));
+      await nav.push(
+        MaterialPageRoute<void>(builder: (_) => GameScreen(session: session)),
+      );
     } else {
-      await nav.push(MaterialPageRoute<void>(builder: (_) => ExamScreen(session: session)));
+      await nav.push(
+        MaterialPageRoute<void>(builder: (_) => ExamScreen(session: session)),
+      );
     }
     await app.reloadQuietly();
   } catch (e) {
@@ -53,7 +60,10 @@ class _StudentHomeState extends State<StudentHome> {
   }
 
   Future<void> _go(Widget screen) async {
-    await Navigator.push(context, MaterialPageRoute<void>(builder: (_) => screen));
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (_) => screen),
+    );
     if (mounted) await AppScope.read(context).reloadQuietly();
   }
 
@@ -71,13 +81,27 @@ class _StudentHomeState extends State<StudentHome> {
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             children: [
-              _Header(d: d, onLogout: () async {
-                if (await confirmDialog(context, title: 'تسجيل الخروج', body: 'هل تريد الخروج من حسابك؟', yes: 'خروج', no: 'بقاء')) {
-                  await app.signOut();
-                }
-              }),
+              _Header(
+                d: d,
+                onLogout: () async {
+                  if (await confirmDialog(
+                    context,
+                    title: 'تسجيل الخروج',
+                    body: 'هل تريد الخروج من حسابك؟',
+                    yes: 'خروج',
+                    no: 'بقاء',
+                  )) {
+                    await app.signOut();
+                  }
+                },
+              ),
               const SizedBox(height: 14),
-              _LevelCard(level: d.level, xp: d.xp, progress: (d.xp - low) / (high - low), toNext: high - d.xp),
+              _LevelCard(
+                level: d.level,
+                xp: d.xp,
+                progress: (d.xp - low) / (high - low),
+                toNext: high - d.xp,
+              ),
               const SizedBox(height: 18),
               BigButton(
                 label: 'ابدأ امتحان تيمز (10 أسئلة)',
@@ -91,9 +115,25 @@ class _StudentHomeState extends State<StudentHome> {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Expanded(child: BigButton(label: 'رياضيات', icon: Icons.calculate_rounded, color: AppColors.teal, darkColor: AppColors.tealDark, onPressed: () => launchExam(context, 'math'))),
+                  Expanded(
+                    child: BigButton(
+                      label: 'رياضيات',
+                      icon: Icons.calculate_rounded,
+                      color: AppColors.teal,
+                      darkColor: AppColors.tealDark,
+                      onPressed: () => launchExam(context, 'math'),
+                    ),
+                  ),
                   const SizedBox(width: 12),
-                  Expanded(child: BigButton(label: 'علوم', icon: Icons.science_rounded, color: AppColors.pink, darkColor: const Color(0xFFD64679), onPressed: () => launchExam(context, 'science'))),
+                  Expanded(
+                    child: BigButton(
+                      label: 'علوم',
+                      icon: Icons.science_rounded,
+                      color: AppColors.pink,
+                      darkColor: const Color(0xFFD64679),
+                      onPressed: () => launchExam(context, 'science'),
+                    ),
+                  ),
                 ],
               ),
               if (d.repeated.isNotEmpty) ...[
@@ -109,10 +149,40 @@ class _StudentHomeState extends State<StudentHome> {
                 crossAxisSpacing: 12,
                 childAspectRatio: 1.25,
                 children: [
-                  _Tile(title: 'مختبر العلوم', subtitle: 'مجسمات ثلاثية الأبعاد', icon: Icons.biotech_rounded, color: AppColors.primary, onTap: () => _go(const LabScreen())),
-                  _Tile(title: 'الهروب من الكوكب', subtitle: 'لعبة أسئلة', icon: Icons.public_rounded, color: AppColors.orange, onTap: () => launchExam(context, 'game')),
-                  _Tile(title: 'دفتر أخطائي', subtitle: d.openMistakes == 0 ? 'لا أخطاء مفتوحة' : '${d.openMistakes} أخطاء للمراجعة', icon: Icons.menu_book_rounded, color: AppColors.red, badge: d.openMistakes, onTap: () => _go(const MistakesScreen())),
-                  _Tile(title: 'التحديات', subtitle: d.claimable == 0 ? 'أنجز واربح نقاطا' : '${d.claimable} مكافآت جاهزة', icon: Icons.emoji_events_rounded, color: AppColors.green, badge: d.claimable, onTap: () => _go(const ChallengesScreen())),
+                  _Tile(
+                    title: 'مختبر العلوم',
+                    subtitle: 'مجسمات ثلاثية الأبعاد',
+                    icon: Icons.biotech_rounded,
+                    color: AppColors.primary,
+                    onTap: () => _go(const LabScreen()),
+                  ),
+                  _Tile(
+                    title: 'الهروب من الكوكب',
+                    subtitle: 'لعبة أسئلة',
+                    icon: Icons.public_rounded,
+                    color: AppColors.orange,
+                    onTap: () => launchExam(context, 'game'),
+                  ),
+                  _Tile(
+                    title: 'دفتر أخطائي',
+                    subtitle: d.openMistakes == 0
+                        ? 'لا أخطاء مفتوحة'
+                        : '${d.openMistakes} أخطاء للمراجعة',
+                    icon: Icons.menu_book_rounded,
+                    color: AppColors.red,
+                    badge: d.openMistakes,
+                    onTap: () => _go(const MistakesScreen()),
+                  ),
+                  _Tile(
+                    title: 'التحديات',
+                    subtitle: d.claimable == 0
+                        ? 'أنجز واربح نقاطا'
+                        : '${d.claimable} مكافآت جاهزة',
+                    icon: Icons.emoji_events_rounded,
+                    color: AppColors.green,
+                    badge: d.claimable,
+                    onTap: () => _go(const ChallengesScreen()),
+                  ),
                 ],
               ),
               const SizedBox(height: 22),
@@ -120,9 +190,7 @@ class _StudentHomeState extends State<StudentHome> {
               const SizedBox(height: 10),
               AppCard(
                 child: Column(
-                  children: [
-                    for (final s in d.domains) _DomainRow(stat: s),
-                  ],
+                  children: [for (final s in d.domains) _DomainRow(stat: s)],
                 ),
               ),
               if (d.recent.isNotEmpty) ...[
@@ -155,19 +223,36 @@ class _Header extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('أهلا يا ${d.firstName}!', style: tx(24, weight: 800, height: 1.25), overflow: TextOverflow.ellipsis),
-              Text('الصف ${d.grade == 4 ? 'الرابع' : 'الثامن'} • ${d.school}', style: tx(14, color: AppColors.muted), overflow: TextOverflow.ellipsis),
+              Text(
+                'أهلا يا ${d.firstName}!',
+                style: tx(24, weight: 800, height: 1.25),
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                'الصف ${d.grade == 4 ? 'الرابع' : 'الثامن'} • ${d.school}',
+                style: tx(14, color: AppColors.muted),
+                overflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),
-        IconButton(tooltip: 'تسجيل الخروج', onPressed: onLogout, icon: const Icon(Icons.logout_rounded, color: AppColors.muted)),
+        IconButton(
+          tooltip: 'تسجيل الخروج',
+          onPressed: onLogout,
+          icon: const Icon(Icons.logout_rounded, color: AppColors.muted),
+        ),
       ],
     );
   }
 }
 
 class _LevelCard extends StatelessWidget {
-  const _LevelCard({required this.level, required this.xp, required this.progress, required this.toNext});
+  const _LevelCard({
+    required this.level,
+    required this.xp,
+    required this.progress,
+    required this.toNext,
+  });
 
   final int level;
   final int xp;
@@ -185,12 +270,21 @@ class _LevelCard extends StatelessWidget {
             width: 68,
             height: 68,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(color: AppColors.yellow, shape: BoxShape.circle),
+            decoration: const BoxDecoration(
+              color: AppColors.yellow,
+              shape: BoxShape.circle,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('المستوى', style: tx(11, weight: 700, color: AppColors.ink, height: 1)),
-                Text('$level', style: tx(30, weight: 900, color: AppColors.ink, height: 1.1)),
+                Text(
+                  'المستوى',
+                  style: tx(11, weight: 700, color: AppColors.ink, height: 1),
+                ),
+                Text(
+                  '$level',
+                  style: tx(30, weight: 900, color: AppColors.ink, height: 1.1),
+                ),
               ],
             ),
           ),
@@ -199,11 +293,22 @@ class _LevelCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('$xp نقطة خبرة', style: tx(20, weight: 800, color: Colors.white)),
+                Text(
+                  '$xp نقطة خبرة',
+                  style: tx(20, weight: 800, color: Colors.white),
+                ),
                 const SizedBox(height: 8),
-                BarMeter(value: progress, color: AppColors.yellow, background: const Color(0x40FFFFFF), height: 14),
+                BarMeter(
+                  value: progress,
+                  color: AppColors.yellow,
+                  background: const Color(0x40FFFFFF),
+                  height: 14,
+                ),
                 const SizedBox(height: 6),
-                Text('بقي $toNext نقطة للمستوى ${level + 1}', style: tx(14, color: const Color(0xFFDCD6FF))),
+                Text(
+                  'بقي $toNext نقطة للمستوى ${level + 1}',
+                  style: tx(14, color: const Color(0xFFDCD6FF)),
+                ),
               ],
             ),
           ),
@@ -226,17 +331,34 @@ class _RepeatedErrors extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            const Icon(Icons.warning_amber_rounded, color: AppColors.orange, size: 30),
-            const SizedBox(width: 8),
-            Expanded(child: Text('تنبيه: أخطاء تتكرر عندك', style: tx(19, weight: 800))),
-          ]),
+          Row(
+            children: [
+              const Icon(
+                Icons.warning_amber_rounded,
+                color: AppColors.orange,
+                size: 30,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'تنبيه: أخطاء تتكرر عندك',
+                  style: tx(19, weight: 800),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: 8),
           for (final e in items) ...[
-            Text('${e.name}: أخطأت ${e.wrong} مرات من آخر ${e.total} إجابات.', style: tx(16, weight: 700)),
+            Text(
+              '${e.name}: أخطأت ${e.wrong} مرات من آخر ${e.total} إجابات.',
+              style: tx(16, weight: 700),
+            ),
             Padding(
               padding: const EdgeInsets.only(top: 2, bottom: 10),
-              child: Text('نصيحة: ${e.tip}', style: tx(15, color: AppColors.muted)),
+              child: Text(
+                'نصيحة: ${e.tip}',
+                style: tx(15, color: AppColors.muted),
+              ),
             ),
           ],
         ],
@@ -246,7 +368,14 @@ class _RepeatedErrors extends StatelessWidget {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile({required this.title, required this.subtitle, required this.icon, required this.color, required this.onTap, this.badge = 0});
+  const _Tile({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+    this.badge = 0,
+  });
 
   final String title;
   final String subtitle;
@@ -269,14 +398,22 @@ class _Tile extends StatelessWidget {
               Container(
                 width: 46,
                 height: 46,
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(14)),
+                decoration: BoxDecoration(
+                  color: color.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 child: Icon(icon, color: color, size: 28),
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title, style: tx(18, weight: 800, height: 1.2)),
-                  Text(subtitle, style: tx(13, color: AppColors.muted, height: 1.3), maxLines: 1, overflow: TextOverflow.ellipsis),
+                  Text(
+                    subtitle,
+                    style: tx(13, color: AppColors.muted, height: 1.3),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ],
               ),
             ],
@@ -287,8 +424,14 @@ class _Tile extends StatelessWidget {
               top: 0,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                decoration: BoxDecoration(color: AppColors.red, borderRadius: BorderRadius.circular(12)),
-                child: Text('$badge', style: tx(14, weight: 800, color: Colors.white, height: 1.2)),
+                decoration: BoxDecoration(
+                  color: AppColors.red,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  '$badge',
+                  style: tx(14, weight: 800, color: Colors.white, height: 1.2),
+                ),
               ),
             ),
         ],
@@ -297,7 +440,11 @@ class _Tile extends StatelessWidget {
   }
 }
 
-Color accuracyColor(int? a) => a == null ? AppColors.line : (a >= 75 ? AppColors.green : (a >= 50 ? AppColors.yellow : AppColors.red));
+Color accuracyColor(int? a) => a == null
+    ? AppColors.line
+    : (a >= 75
+          ? AppColors.green
+          : (a >= 50 ? AppColors.yellow : AppColors.red));
 
 class _DomainRow extends StatelessWidget {
   const _DomainRow({required this.stat});
@@ -313,10 +460,23 @@ class _DomainRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(stat.subject == 'math' ? Icons.calculate_rounded : Icons.science_rounded, size: 20, color: AppColors.muted),
+              Icon(
+                stat.subject == 'math'
+                    ? Icons.calculate_rounded
+                    : Icons.science_rounded,
+                size: 20,
+                color: AppColors.muted,
+              ),
               const SizedBox(width: 8),
               Expanded(child: Text(stat.name, style: tx(16, weight: 700))),
-              Text(a == null ? 'لم تبدأ' : '$a٪', style: tx(15, weight: 800, color: a == null ? AppColors.muted : accuracyColor(a))),
+              Text(
+                a == null ? 'لم تبدأ' : '$a٪',
+                style: tx(
+                  15,
+                  weight: 800,
+                  color: a == null ? AppColors.muted : accuracyColor(a),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 6),
@@ -342,19 +502,34 @@ class _RecentRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
           children: [
-            Icon(isGame ? Icons.public_rounded : Icons.assignment_turned_in_rounded, color: AppColors.primary),
+            Icon(
+              isGame
+                  ? Icons.public_rounded
+                  : Icons.assignment_turned_in_rounded,
+              color: AppColors.primary,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(subjectNames[a.subject] ?? a.subject, style: tx(17, weight: 700)),
-                  if (a.finishedAt != null) Text(formatDate(a.finishedAt!), style: tx(13, color: AppColors.muted)),
+                  Text(
+                    subjectNames[a.subject] ?? a.subject,
+                    style: tx(17, weight: 700),
+                  ),
+                  if (a.finishedAt != null)
+                    Text(
+                      formatDate(a.finishedAt!),
+                      style: tx(13, color: AppColors.muted),
+                    ),
                 ],
               ),
             ),
             if (isGame)
-              Pill(a.won == true ? 'نجوت' : 'لم تنج', color: a.won == true ? AppColors.green : AppColors.red)
+              Pill(
+                a.won == true ? 'نجوت' : 'لم تنج',
+                color: a.won == true ? AppColors.green : AppColors.red,
+              )
             else if (p != null)
               Pill('${p.round()}٪', color: accuracyColor(p.round())),
           ],

@@ -1,4 +1,4 @@
-/// نماذج البيانات القادمة من قاعدة البيانات.
+// نماذج البيانات القادمة من قاعدة البيانات.
 
 const Map<String, String> subjectNames = {
   'math': 'الرياضيات',
@@ -51,32 +51,40 @@ class Question {
   bool get isEssay => type == 'essay';
 
   factory Question.fromJson(Map<String, dynamic> j) => Question(
-        id: j['id'] as String,
-        subject: j['subject'] as String,
-        domain: j['domain'] as String,
-        domainName: (j['domain_name'] ?? '') as String,
-        cognitive: j['cognitive'] as String,
-        type: j['type'] as String,
-        prompt: j['prompt'] as String,
-        choices: ((j['choices'] as List?) ?? const []).map((e) => e as String).toList(),
-        unit: j['unit'] as String?,
-        model3d: j['model3d'] as String?,
-        points: (j['points'] as num).toInt(),
-      );
+    id: j['id'] as String,
+    subject: j['subject'] as String,
+    domain: j['domain'] as String,
+    domainName: (j['domain_name'] ?? '') as String,
+    cognitive: j['cognitive'] as String,
+    type: j['type'] as String,
+    prompt: j['prompt'] as String,
+    choices: ((j['choices'] as List?) ?? const [])
+        .map((e) => e as String)
+        .toList(),
+    unit: j['unit'] as String?,
+    model3d: j['model3d'] as String?,
+    points: (j['points'] as num).toInt(),
+  );
 }
 
 class ExamSession {
-  ExamSession({required this.attemptId, required this.subject, required this.questions});
+  ExamSession({
+    required this.attemptId,
+    required this.subject,
+    required this.questions,
+  });
 
   final String attemptId;
   final String subject;
   final List<Question> questions;
 
   factory ExamSession.fromJson(Map<String, dynamic> j) => ExamSession(
-        attemptId: j['attempt_id'] as String,
-        subject: j['subject'] as String,
-        questions: (j['questions'] as List).map((e) => Question.fromJson(e as Map<String, dynamic>)).toList(),
-      );
+    attemptId: j['attempt_id'] as String,
+    subject: j['subject'] as String,
+    questions: (j['questions'] as List)
+        .map((e) => Question.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class SubmitResult {
@@ -103,14 +111,14 @@ class SubmitResult {
   int? get correctIndex => int.tryParse(correctAnswer ?? '');
 
   factory SubmitResult.fromJson(Map<String, dynamic> j) => SubmitResult(
-        pending: j['pending'] as bool? ?? false,
-        answerId: (j['answer_id'] as num).toInt(),
-        isCorrect: j['is_correct'] as bool? ?? false,
-        xp: (j['xp'] as num?)?.toInt() ?? 0,
-        correctAnswer: j['correct_answer'] as String?,
-        correctAnswerText: j['correct_answer_text'] as String?,
-        explanation: j['explanation'] as String?,
-      );
+    pending: j['pending'] as bool? ?? false,
+    answerId: (j['answer_id'] as num).toInt(),
+    isCorrect: j['is_correct'] as bool? ?? false,
+    xp: (j['xp'] as num?)?.toInt() ?? 0,
+    correctAnswer: j['correct_answer'] as String?,
+    correctAnswerText: j['correct_answer_text'] as String?,
+    explanation: j['explanation'] as String?,
+  );
 }
 
 /// نتيجة تصحيح السؤال المقالي بالذكاء الاصطناعي.
@@ -137,7 +145,8 @@ class EssayGrade {
 
   factory EssayGrade.fromJson(Map<String, dynamic> j) {
     final fb = (j['feedback'] as Map?)?.cast<String, dynamic>() ?? const {};
-    List<String> list(Object? v) => ((v as List?) ?? const []).map((e) => e.toString()).toList();
+    List<String> list(Object? v) =>
+        ((v as List?) ?? const []).map((e) => e.toString()).toList();
     return EssayGrade(
       points: (j['points'] as num).toDouble(),
       maxPoints: (j['max_points'] as num?)?.toDouble() ?? 2,
@@ -159,14 +168,21 @@ class CoachNote {
   final String tip;
 
   factory CoachNote.fromJson(Map<String, dynamic> j) => CoachNote(
-        why: (j['why'] ?? '') as String,
-        idea: (j['idea'] ?? '') as String,
-        tip: (j['tip'] ?? '') as String,
-      );
+    why: (j['why'] ?? '') as String,
+    idea: (j['idea'] ?? '') as String,
+    tip: (j['tip'] ?? '') as String,
+  );
 }
 
 class DomainStat {
-  DomainStat({required this.key, required this.name, required this.subject, required this.answered, required this.accuracy, required this.avgTimeMs});
+  DomainStat({
+    required this.key,
+    required this.name,
+    required this.subject,
+    required this.answered,
+    required this.accuracy,
+    required this.avgTimeMs,
+  });
 
   final String key;
   final String name;
@@ -176,17 +192,24 @@ class DomainStat {
   final int avgTimeMs;
 
   factory DomainStat.fromJson(Map<String, dynamic> j) => DomainStat(
-        key: j['key'] as String,
-        name: j['name'] as String,
-        subject: (j['subject'] ?? '') as String,
-        answered: (j['answered'] as num?)?.toInt() ?? 0,
-        accuracy: (j['accuracy'] as num?)?.toInt(),
-        avgTimeMs: (j['avg_time_ms'] as num?)?.toInt() ?? 0,
-      );
+    key: j['key'] as String,
+    name: j['name'] as String,
+    subject: (j['subject'] ?? '') as String,
+    answered: (j['answered'] as num?)?.toInt() ?? 0,
+    accuracy: (j['accuracy'] as num?)?.toInt(),
+    avgTimeMs: (j['avg_time_ms'] as num?)?.toInt() ?? 0,
+  );
 }
 
 class RepeatedError {
-  RepeatedError({required this.domain, required this.name, required this.wrong, required this.total, required this.accuracy, required this.tip});
+  RepeatedError({
+    required this.domain,
+    required this.name,
+    required this.wrong,
+    required this.total,
+    required this.accuracy,
+    required this.tip,
+  });
 
   final String domain;
   final String name;
@@ -196,17 +219,25 @@ class RepeatedError {
   final String tip;
 
   factory RepeatedError.fromJson(Map<String, dynamic> j) => RepeatedError(
-        domain: j['domain'] as String,
-        name: j['name'] as String,
-        wrong: (j['wrong'] as num).toInt(),
-        total: (j['total'] as num).toInt(),
-        accuracy: (j['accuracy'] as num).toInt(),
-        tip: (j['tip'] ?? '') as String,
-      );
+    domain: j['domain'] as String,
+    name: j['name'] as String,
+    wrong: (j['wrong'] as num).toInt(),
+    total: (j['total'] as num).toInt(),
+    accuracy: (j['accuracy'] as num).toInt(),
+    tip: (j['tip'] ?? '') as String,
+  );
 }
 
 class Challenge {
-  Challenge({required this.key, required this.title, required this.period, required this.target, required this.progress, required this.reward, required this.claimed});
+  Challenge({
+    required this.key,
+    required this.title,
+    required this.period,
+    required this.target,
+    required this.progress,
+    required this.reward,
+    required this.claimed,
+  });
 
   final String key;
   final String title;
@@ -219,18 +250,25 @@ class Challenge {
   bool get complete => progress >= target;
 
   factory Challenge.fromJson(Map<String, dynamic> j) => Challenge(
-        key: j['key'] as String,
-        title: j['title'] as String,
-        period: j['period'] as String,
-        target: (j['target'] as num).toInt(),
-        progress: (j['progress'] as num).toInt(),
-        reward: (j['reward'] as num).toInt(),
-        claimed: j['claimed'] as bool? ?? false,
-      );
+    key: j['key'] as String,
+    title: j['title'] as String,
+    period: j['period'] as String,
+    target: (j['target'] as num).toInt(),
+    progress: (j['progress'] as num).toInt(),
+    reward: (j['reward'] as num).toInt(),
+    claimed: j['claimed'] as bool? ?? false,
+  );
 }
 
 class AttemptBrief {
-  AttemptBrief({required this.id, required this.subject, required this.score, required this.maxScore, required this.finishedAt, required this.won});
+  AttemptBrief({
+    required this.id,
+    required this.subject,
+    required this.score,
+    required this.maxScore,
+    required this.finishedAt,
+    required this.won,
+  });
 
   final String id;
   final String subject;
@@ -239,16 +277,20 @@ class AttemptBrief {
   final DateTime? finishedAt;
   final bool? won;
 
-  double? get percent => (score == null || maxScore == null || maxScore == 0) ? null : 100 * score! / maxScore!;
+  double? get percent => (score == null || maxScore == null || maxScore == 0)
+      ? null
+      : 100 * score! / maxScore!;
 
   factory AttemptBrief.fromJson(Map<String, dynamic> j) => AttemptBrief(
-        id: j['id'] as String,
-        subject: j['subject'] as String,
-        score: (j['score'] as num?)?.toDouble(),
-        maxScore: (j['max_score'] as num?)?.toDouble(),
-        finishedAt: j['finished_at'] == null ? null : DateTime.parse(j['finished_at'] as String).toLocal(),
-        won: j['won'] as bool?,
-      );
+    id: j['id'] as String,
+    subject: j['subject'] as String,
+    score: (j['score'] as num?)?.toDouble(),
+    maxScore: (j['max_score'] as num?)?.toDouble(),
+    finishedAt: j['finished_at'] == null
+        ? null
+        : DateTime.parse(j['finished_at'] as String).toLocal(),
+    won: j['won'] as bool?,
+  );
 }
 
 class Dashboard {
@@ -289,7 +331,9 @@ class Dashboard {
   factory Dashboard.fromJson(Map<String, dynamic> j) {
     final p = j['profile'] as Map<String, dynamic>;
     List<T> list<T>(String k, T Function(Map<String, dynamic>) f) =>
-        ((j[k] as List?) ?? const []).map((e) => f(e as Map<String, dynamic>)).toList();
+        ((j[k] as List?) ?? const [])
+            .map((e) => f(e as Map<String, dynamic>))
+            .toList();
     return Dashboard(
       id: p['id'] as String,
       fullName: p['full_name'] as String,
@@ -312,6 +356,7 @@ class ResultItem {
   ResultItem({
     required this.order,
     required this.questionId,
+    required this.answerId,
     required this.domainName,
     required this.type,
     required this.prompt,
@@ -324,6 +369,7 @@ class ResultItem {
 
   final int order;
   final String questionId;
+  final int? answerId;
   final String domainName;
   final String type;
   final String prompt;
@@ -333,18 +379,22 @@ class ResultItem {
   final double maxPoints;
   final int timeMs;
 
+  /// سؤال مقالي أجيب عليه ولم يصحح بعد (فشل المصحح الذكي مؤقتا).
+  bool get pendingEssay => type == 'essay' && answered && points == null;
+
   factory ResultItem.fromJson(Map<String, dynamic> j) => ResultItem(
-        order: (j['order'] as num).toInt(),
-        questionId: j['question_id'] as String,
-        domainName: j['domain_name'] as String,
-        type: j['type'] as String,
-        prompt: j['prompt'] as String,
-        answered: j['answered'] as bool? ?? false,
-        isCorrect: j['is_correct'] as bool?,
-        points: (j['points'] as num?)?.toDouble(),
-        maxPoints: (j['max_points'] as num).toDouble(),
-        timeMs: (j['time_ms'] as num?)?.toInt() ?? 0,
-      );
+    order: (j['order'] as num).toInt(),
+    questionId: j['question_id'] as String,
+    answerId: (j['answer_id'] as num?)?.toInt(),
+    domainName: j['domain_name'] as String,
+    type: j['type'] as String,
+    prompt: j['prompt'] as String,
+    answered: j['answered'] as bool? ?? false,
+    isCorrect: j['is_correct'] as bool?,
+    points: (j['points'] as num?)?.toDouble(),
+    maxPoints: (j['max_points'] as num).toDouble(),
+    timeMs: (j['time_ms'] as num?)?.toInt() ?? 0,
+  );
 }
 
 class AttemptSummary {
@@ -373,16 +423,18 @@ class AttemptSummary {
   double get percent => maxScore == 0 ? 0 : 100 * score / maxScore;
 
   factory AttemptSummary.fromJson(Map<String, dynamic> j) => AttemptSummary(
-        attemptId: j['attempt_id'] as String,
-        subject: j['subject'] as String,
-        score: (j['score'] as num?)?.toDouble() ?? 0,
-        maxScore: (j['max_score'] as num?)?.toDouble() ?? 0,
-        won: j['won'] as bool?,
-        bonusXp: (j['bonus_xp'] as num?)?.toInt() ?? 0,
-        xpEarned: (j['xp_earned'] as num?)?.toInt() ?? 0,
-        totalXp: (j['total_xp'] as num?)?.toInt() ?? 0,
-        items: ((j['items'] as List?) ?? const []).map((e) => ResultItem.fromJson(e as Map<String, dynamic>)).toList(),
-      );
+    attemptId: j['attempt_id'] as String,
+    subject: j['subject'] as String,
+    score: (j['score'] as num?)?.toDouble() ?? 0,
+    maxScore: (j['max_score'] as num?)?.toDouble() ?? 0,
+    won: j['won'] as bool?,
+    bonusXp: (j['bonus_xp'] as num?)?.toInt() ?? 0,
+    xpEarned: (j['xp_earned'] as num?)?.toInt() ?? 0,
+    totalXp: (j['total_xp'] as num?)?.toInt() ?? 0,
+    items: ((j['items'] as List?) ?? const [])
+        .map((e) => ResultItem.fromJson(e as Map<String, dynamic>))
+        .toList(),
+  );
 }
 
 class Mistake {
@@ -420,14 +472,21 @@ class Mistake {
       explanation: (j['explanation'] ?? '') as String,
       points: (j['points'] as num?)?.toDouble(),
       timesWrong: (j['times_wrong'] as num?)?.toInt() ?? 1,
-      coach: coach == null ? null : CoachNote.fromJson(coach.cast<String, dynamic>()),
+      coach: coach == null
+          ? null
+          : CoachNote.fromJson(coach.cast<String, dynamic>()),
       essaySummary: (grade?['summary'] ?? '') as String,
     );
   }
 }
 
 class RetryResult {
-  RetryResult({required this.isCorrect, required this.xp, required this.correctText, required this.explanation});
+  RetryResult({
+    required this.isCorrect,
+    required this.xp,
+    required this.correctText,
+    required this.explanation,
+  });
 
   final bool isCorrect;
   final int xp;
@@ -435,11 +494,11 @@ class RetryResult {
   final String? explanation;
 
   factory RetryResult.fromJson(Map<String, dynamic> j) => RetryResult(
-        isCorrect: j['is_correct'] as bool,
-        xp: (j['xp'] as num?)?.toInt() ?? 0,
-        correctText: j['correct_answer_text'] as String?,
-        explanation: j['explanation'] as String?,
-      );
+    isCorrect: j['is_correct'] as bool,
+    xp: (j['xp'] as num?)?.toInt() ?? 0,
+    correctText: j['correct_answer_text'] as String?,
+    explanation: j['explanation'] as String?,
+  );
 }
 
 class StudentRow {
@@ -480,8 +539,15 @@ class StudentRow {
       level: (j['level'] as num).toInt(),
       examsDone: (j['exams_done'] as num?)?.toInt() ?? 0,
       avgPercent: (j['avg_percent'] as num?)?.toInt(),
-      lastActive: j['last_active'] == null ? null : DateTime.parse(j['last_active'] as String).toLocal(),
-      weakest: w == null ? null : (name: w['name'] as String, accuracy: (w['accuracy'] as num).toInt()),
+      lastActive: j['last_active'] == null
+          ? null
+          : DateTime.parse(j['last_active'] as String).toLocal(),
+      weakest: w == null
+          ? null
+          : (
+              name: w['name'] as String,
+              accuracy: (w['accuracy'] as num).toInt(),
+            ),
       repeated: ((j['repeated_errors'] as List?) ?? const [])
           .map((e) => RepeatedError.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -515,37 +581,56 @@ class CommonMistake {
   final String? topWrong;
 
   factory CommonMistake.fromJson(Map<String, dynamic> j) => CommonMistake(
-        questionId: j['question_id'] as String,
-        grade: (j['grade'] as num).toInt(),
-        subject: j['subject'] as String,
-        domainName: j['domain_name'] as String,
-        prompt: j['prompt'] as String,
-        type: j['type'] as String,
-        wrong: (j['wrong'] as num).toInt(),
-        total: (j['total'] as num).toInt(),
-        correctText: (j['correct_answer_text'] ?? '') as String,
-        topWrong: j['top_wrong_answer'] as String?,
-      );
+    questionId: j['question_id'] as String,
+    grade: (j['grade'] as num).toInt(),
+    subject: j['subject'] as String,
+    domainName: j['domain_name'] as String,
+    prompt: j['prompt'] as String,
+    type: j['type'] as String,
+    wrong: (j['wrong'] as num).toInt(),
+    total: (j['total'] as num).toInt(),
+    correctText: (j['correct_answer_text'] ?? '') as String,
+    topWrong: j['top_wrong_answer'] as String?,
+  );
 }
 
 class TeacherOverview {
-  TeacherOverview({required this.students, required this.common, required this.domains});
+  TeacherOverview({
+    required this.students,
+    required this.common,
+    required this.domains,
+  });
 
   final List<StudentRow> students;
   final List<CommonMistake> common;
   final List<({int grade, DomainStat stat})> domains;
 
   factory TeacherOverview.fromJson(Map<String, dynamic> j) => TeacherOverview(
-        students: ((j['students'] as List?) ?? const []).map((e) => StudentRow.fromJson(e as Map<String, dynamic>)).toList(),
-        common: ((j['common_mistakes'] as List?) ?? const []).map((e) => CommonMistake.fromJson(e as Map<String, dynamic>)).toList(),
-        domains: ((j['domains'] as List?) ?? const [])
-            .map((e) => (grade: ((e as Map)['grade'] as num).toInt(), stat: DomainStat.fromJson(e.cast<String, dynamic>())))
-            .toList(),
-      );
+    students: ((j['students'] as List?) ?? const [])
+        .map((e) => StudentRow.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    common: ((j['common_mistakes'] as List?) ?? const [])
+        .map((e) => CommonMistake.fromJson(e as Map<String, dynamic>))
+        .toList(),
+    domains: ((j['domains'] as List?) ?? const [])
+        .map(
+          (e) => (
+            grade: ((e as Map)['grade'] as num).toInt(),
+            stat: DomainStat.fromJson(e.cast<String, dynamic>()),
+          ),
+        )
+        .toList(),
+  );
 }
 
 class StudentMistakeRow {
-  StudentMistakeRow({required this.prompt, required this.domainName, required this.given, required this.correct, required this.corrected});
+  StudentMistakeRow({
+    required this.prompt,
+    required this.domainName,
+    required this.given,
+    required this.correct,
+    required this.corrected,
+  });
 
   final String prompt;
   final String domainName;
@@ -555,7 +640,13 @@ class StudentMistakeRow {
 }
 
 class StudentDetail {
-  StudentDetail({required this.profile, required this.domains, required this.repeated, required this.attempts, required this.mistakes});
+  StudentDetail({
+    required this.profile,
+    required this.domains,
+    required this.repeated,
+    required this.attempts,
+    required this.mistakes,
+  });
 
   final StudentRow profile;
   final List<DomainStat> domains;
@@ -567,17 +658,25 @@ class StudentDetail {
     final p = j['profile'] as Map<String, dynamic>;
     return StudentDetail(
       profile: StudentRow.fromJson({...p, 'exams_done': 0}),
-      domains: ((j['domains'] as List?) ?? const []).map((e) => DomainStat.fromJson(e as Map<String, dynamic>)).toList(),
-      repeated: ((j['repeated_errors'] as List?) ?? const []).map((e) => RepeatedError.fromJson(e as Map<String, dynamic>)).toList(),
-      attempts: ((j['attempts'] as List?) ?? const []).map((e) => AttemptBrief.fromJson(e as Map<String, dynamic>)).toList(),
+      domains: ((j['domains'] as List?) ?? const [])
+          .map((e) => DomainStat.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      repeated: ((j['repeated_errors'] as List?) ?? const [])
+          .map((e) => RepeatedError.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      attempts: ((j['attempts'] as List?) ?? const [])
+          .map((e) => AttemptBrief.fromJson(e as Map<String, dynamic>))
+          .toList(),
       mistakes: ((j['mistakes'] as List?) ?? const [])
-          .map((e) => StudentMistakeRow(
-                prompt: (e as Map)['prompt'] as String,
-                domainName: e['domain_name'] as String,
-                given: (e['given_text'] ?? '') as String,
-                correct: (e['correct_answer_text'] ?? '') as String,
-                corrected: e['corrected'] as bool? ?? false,
-              ))
+          .map(
+            (e) => StudentMistakeRow(
+              prompt: (e as Map)['prompt'] as String,
+              domainName: e['domain_name'] as String,
+              given: (e['given_text'] ?? '') as String,
+              correct: (e['correct_answer_text'] ?? '') as String,
+              corrected: e['corrected'] as bool? ?? false,
+            ),
+          )
           .toList(),
     );
   }

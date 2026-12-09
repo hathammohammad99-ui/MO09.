@@ -13,13 +13,16 @@ class EssayFeedbackCard extends StatelessWidget {
 
   final EssayGrade grade;
 
-  String _fmt(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
+  String _fmt(double v) =>
+      v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(1);
 
   @override
   Widget build(BuildContext context) {
     final full = grade.isFull;
     final zero = grade.points == 0;
-    final color = full ? AppColors.green : (zero ? AppColors.red : AppColors.orange);
+    final color = full
+        ? AppColors.green
+        : (zero ? AppColors.red : AppColors.orange);
     return AppCard(
       border: color,
       color: color.withValues(alpha: 0.07),
@@ -28,27 +31,64 @@ class EssayFeedbackCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(full ? Icons.celebration_rounded : Icons.auto_awesome_rounded, color: color, size: 30),
+              Icon(
+                full ? Icons.celebration_rounded : Icons.auto_awesome_rounded,
+                color: color,
+                size: 30,
+              ),
               const SizedBox(width: 10),
-              Expanded(child: Text('علامتك: ${_fmt(grade.points)} من ${_fmt(grade.maxPoints)}', style: tx(21, weight: 800, color: color))),
-              if (grade.xp > 0) Pill('+${grade.xp} نقطة', color: AppColors.yellowDark, icon: Icons.bolt_rounded),
+              Expanded(
+                child: Text(
+                  'علامتك: ${_fmt(grade.points)} من ${_fmt(grade.maxPoints)}',
+                  style: tx(21, weight: 800, color: color),
+                ),
+              ),
+              if (grade.xp > 0)
+                Pill(
+                  '+${grade.xp} نقطة',
+                  color: AppColors.yellowDark,
+                  icon: Icons.bolt_rounded,
+                ),
             ],
           ),
           if (grade.summary.isNotEmpty) ...[
             const SizedBox(height: 10),
             Text(grade.summary, style: tx(17)),
           ],
-          for (final g in grade.good) _Line(icon: Icons.check_circle_rounded, color: AppColors.green, text: g),
-          for (final g in grade.improve) _Line(icon: Icons.lightbulb_rounded, color: AppColors.orange, text: g),
+          for (final g in grade.good)
+            _Line(
+              icon: Icons.check_circle_rounded,
+              color: AppColors.green,
+              text: g,
+            ),
+          for (final g in grade.improve)
+            _Line(
+              icon: Icons.lightbulb_rounded,
+              color: AppColors.orange,
+              text: g,
+            ),
           if (grade.modelAnswer.isNotEmpty) ...[
             const SizedBox(height: 10),
-            Theme(
-              data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-              child: ExpansionTile(
-                tilePadding: EdgeInsets.zero,
-                childrenPadding: EdgeInsets.zero,
-                title: Text('شاهد الإجابة النموذجية', style: tx(17, weight: 800, color: AppColors.primary)),
-                children: [Align(alignment: AlignmentDirectional.centerStart, child: MathText(grade.modelAnswer, style: tx(17)))],
+            Material(
+              color: Colors.transparent,
+              child: Theme(
+                data: Theme.of(
+                  context,
+                ).copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  childrenPadding: EdgeInsets.zero,
+                  title: Text(
+                    'شاهد الإجابة النموذجية',
+                    style: tx(17, weight: 800, color: AppColors.primary),
+                  ),
+                  children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: MathText(grade.modelAnswer, style: tx(17)),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -133,7 +173,11 @@ class _CoachSectionState extends State<CoachSection> {
             height: 52,
             onPressed: _load,
           ),
-          if (_error != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_error!, style: tx(15, color: AppColors.red))),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(_error!, style: tx(15, color: AppColors.red)),
+            ),
         ],
       );
     }
@@ -143,14 +187,24 @@ class _CoachSectionState extends State<CoachSection> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [
-            const Icon(Icons.psychology_alt_rounded, color: AppColors.primary, size: 28),
-            const SizedBox(width: 8),
-            Text('مدربك الذكي', style: tx(19, weight: 800, color: AppColors.primary)),
-          ]),
+          Row(
+            children: [
+              const Icon(
+                Icons.psychology_alt_rounded,
+                color: AppColors.primary,
+                size: 28,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'مدربك الذكي',
+                style: tx(19, weight: 800, color: AppColors.primary),
+              ),
+            ],
+          ),
           const SizedBox(height: 10),
           if (n.why.isNotEmpty) _CoachLine(title: 'سبب الخطأ', text: n.why),
-          if (n.idea.isNotEmpty) _CoachLine(title: 'الفكرة الصحيحة', text: n.idea),
+          if (n.idea.isNotEmpty)
+            _CoachLine(title: 'الفكرة الصحيحة', text: n.idea),
           if (n.tip.isNotEmpty) _CoachLine(title: 'نصيحة', text: n.tip),
         ],
       ),

@@ -12,12 +12,14 @@ import '../../core/validators.dart';
 import '../../widgets/common.dart';
 import '../../widgets/mascot.dart';
 
-void _backToRoot(BuildContext context) => Navigator.of(context).popUntil((r) => r.isFirst);
+void _backToRoot(BuildContext context) =>
+    Navigator.of(context).popUntil((r) => r.isFirst);
 
 bool _isUnconfirmed(Object e) {
   if (e is AuthException) {
     final code = e.code ?? '';
-    return code == 'email_not_confirmed' || e.message.toLowerCase().contains('email not confirmed');
+    return code == 'email_not_confirmed' ||
+        e.message.toLowerCase().contains('email not confirmed');
   }
   return false;
 }
@@ -41,7 +43,15 @@ class WelcomeScreen extends StatelessWidget {
                   children: [
                     const Mascot(size: 130, mood: MascotMood.cheer),
                     const SizedBox(height: 10),
-                    Text(appName, style: tx(44, weight: 900, color: Colors.white, height: 1.2)),
+                    Text(
+                      appName,
+                      style: tx(
+                        44,
+                        weight: 900,
+                        color: Colors.white,
+                        height: 1.2,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       'تدرب على أسئلة الرياضيات والعلوم على طريقة اختبار تيمز، واجمع النقاط، واكتشف المختبر ثلاثي الأبعاد!',
@@ -55,7 +65,12 @@ class WelcomeScreen extends StatelessWidget {
                       color: AppColors.yellow,
                       darkColor: AppColors.yellowDark,
                       textColor: AppColors.ink,
-                      onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const SignUpScreen())),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const SignUpScreen(),
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 14),
                     BigButton(
@@ -64,13 +79,33 @@ class WelcomeScreen extends StatelessWidget {
                       color: Colors.white,
                       darkColor: const Color(0xFFBDB5F2),
                       textColor: AppColors.primaryDark,
-                      onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const LoginScreen())),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const LoginScreen(),
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 22),
                     TextButton.icon(
-                      onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const LoginScreen(teacher: true))),
-                      icon: const Icon(Icons.school_rounded, color: Color(0xFFDCD6FF)),
-                      label: Text('دخول المعلم', style: tx(17, weight: 700, color: const Color(0xFFDCD6FF))),
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => const LoginScreen(teacher: true),
+                        ),
+                      ),
+                      icon: const Icon(
+                        Icons.school_rounded,
+                        color: Color(0xFFDCD6FF),
+                      ),
+                      label: Text(
+                        'دخول المعلم',
+                        style: tx(
+                          17,
+                          weight: 700,
+                          color: const Color(0xFFDCD6FF),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -127,7 +162,11 @@ class _Field extends StatelessWidget {
       textDirection: ltr ? TextDirection.ltr : null,
       textAlign: ltr ? TextAlign.left : TextAlign.start,
       style: tx(18),
-      decoration: InputDecoration(labelText: label, prefixIcon: icon == null ? null : Icon(icon, color: AppColors.muted), suffixIcon: suffix),
+      decoration: InputDecoration(
+        labelText: label,
+        prefixIcon: icon == null ? null : Icon(icon, color: AppColors.muted),
+        suffixIcon: suffix,
+      ),
     );
   }
 }
@@ -149,7 +188,11 @@ class _AuthPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (subtitle != null) Padding(padding: const EdgeInsets.only(bottom: 18), child: Text(subtitle!, style: tx(17, color: AppColors.muted))),
+              if (subtitle != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 18),
+                  child: Text(subtitle!, style: tx(17, color: AppColors.muted)),
+                ),
               ...children,
             ],
           ),
@@ -196,14 +239,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
     final email = _email.text.trim().toLowerCase();
     try {
       await AppScope.read(context).repo.api.signUp(
-            email: email,
-            password: _pass.text,
-            fullName: normalizeName(_name.text),
-            grade: _grade!,
-            school: _school.text.trim(),
-          );
+        email: email,
+        password: _pass.text,
+        fullName: normalizeName(_name.text),
+        grade: _grade!,
+        school: _school.text.trim(),
+      );
       if (!mounted) return;
-      Navigator.pushReplacement(context, MaterialPageRoute<void>(builder: (_) => VerifyScreen(email: email)));
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(builder: (_) => VerifyScreen(email: email)),
+      );
     } catch (e) {
       if (mounted) showMessage(context, arabicError(e), error: true);
     } finally {
@@ -221,26 +267,69 @@ class _SignUpScreenState extends State<SignUpScreen> {
           key: _form,
           child: Column(
             children: [
-              _Field(controller: _name, label: 'الاسم الثلاثي', icon: Icons.person_rounded, validator: validateFullName, autofillHints: const [AutofillHints.name]),
+              _Field(
+                controller: _name,
+                label: 'الاسم الثلاثي',
+                icon: Icons.person_rounded,
+                validator: validateFullName,
+                autofillHints: const [AutofillHints.name],
+              ),
               const SizedBox(height: 14),
-              Align(alignment: AlignmentDirectional.centerStart, child: Text('الصف', style: tx(16, weight: 700, color: AppColors.muted))),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  'الصف',
+                  style: tx(16, weight: 700, color: AppColors.muted),
+                ),
+              ),
               const SizedBox(height: 8),
               Row(
                 children: [
-                  Expanded(child: _GradeChoice(grade: 4, selected: _grade == 4, onTap: () => setState(() => _grade = 4))),
+                  Expanded(
+                    child: _GradeChoice(
+                      grade: 4,
+                      selected: _grade == 4,
+                      onTap: () => setState(() => _grade = 4),
+                    ),
+                  ),
                   const SizedBox(width: 12),
-                  Expanded(child: _GradeChoice(grade: 8, selected: _grade == 8, onTap: () => setState(() => _grade = 8))),
+                  Expanded(
+                    child: _GradeChoice(
+                      grade: 8,
+                      selected: _grade == 8,
+                      onTap: () => setState(() => _grade = 8),
+                    ),
+                  ),
                 ],
               ),
               if (_gradeError != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: Align(alignment: AlignmentDirectional.centerStart, child: Text(_gradeError!, style: tx(14, color: AppColors.red))),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      _gradeError!,
+                      style: tx(14, color: AppColors.red),
+                    ),
+                  ),
                 ),
               const SizedBox(height: 14),
-              _Field(controller: _school, label: 'اسم المدرسة', icon: Icons.school_rounded, validator: validateSchool),
+              _Field(
+                controller: _school,
+                label: 'اسم المدرسة',
+                icon: Icons.school_rounded,
+                validator: validateSchool,
+              ),
               const SizedBox(height: 14),
-              _Field(controller: _email, label: 'الإيميل', icon: Icons.email_rounded, keyboard: TextInputType.emailAddress, validator: validateEmail, ltr: true, autofillHints: const [AutofillHints.email]),
+              _Field(
+                controller: _email,
+                label: 'الإيميل',
+                icon: Icons.email_rounded,
+                keyboard: TextInputType.emailAddress,
+                validator: validateEmail,
+                ltr: true,
+                autofillHints: const [AutofillHints.email],
+              ),
               const SizedBox(height: 14),
               _Field(
                 controller: _pass,
@@ -251,7 +340,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ltr: true,
                 suffix: IconButton(
                   tooltip: _showPass ? 'إخفاء' : 'إظهار',
-                  icon: Icon(_showPass ? Icons.visibility_off_rounded : Icons.visibility_rounded),
+                  icon: Icon(
+                    _showPass
+                        ? Icons.visibility_off_rounded
+                        : Icons.visibility_rounded,
+                  ),
                   onPressed: () => setState(() => _showPass = !_showPass),
                 ),
               ),
@@ -264,10 +357,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ltr: true,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _submit(),
-                validator: (v) => v != _pass.text ? 'كلمتا السر غير متطابقتين.' : null,
+                validator: (v) =>
+                    v != _pass.text ? 'كلمتا السر غير متطابقتين.' : null,
               ),
               const SizedBox(height: 24),
-              BigButton(label: 'إنشاء الحساب', icon: Icons.rocket_launch_rounded, loading: _busy, onPressed: _submit),
+              BigButton(
+                label: 'إنشاء الحساب',
+                icon: Icons.rocket_launch_rounded,
+                loading: _busy,
+                onPressed: _submit,
+              ),
             ],
           ),
         ),
@@ -277,7 +376,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
 }
 
 class _GradeChoice extends StatelessWidget {
-  const _GradeChoice({required this.grade, required this.selected, required this.onTap});
+  const _GradeChoice({
+    required this.grade,
+    required this.selected,
+    required this.onTap,
+  });
 
   final int grade;
   final bool selected;
@@ -298,12 +401,30 @@ class _GradeChoice extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? AppColors.primary : Colors.white,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: selected ? AppColors.primaryDark : AppColors.line, width: 2.5),
+            border: Border.all(
+              color: selected ? AppColors.primaryDark : AppColors.line,
+              width: 2.5,
+            ),
           ),
           child: Column(
             children: [
-              Text('$grade', style: tx(34, weight: 900, color: selected ? Colors.white : AppColors.primary, height: 1.1)),
-              Text(name, style: tx(16, weight: 700, color: selected ? Colors.white : AppColors.ink)),
+              Text(
+                '$grade',
+                style: tx(
+                  34,
+                  weight: 900,
+                  color: selected ? Colors.white : AppColors.primary,
+                  height: 1.1,
+                ),
+              ),
+              Text(
+                name,
+                style: tx(
+                  16,
+                  weight: 700,
+                  color: selected ? Colors.white : AppColors.ink,
+                ),
+              ),
             ],
           ),
         ),
@@ -342,7 +463,8 @@ class _VerifyScreenState extends State<VerifyScreen> {
       if (_cooldown <= 1) {
         t.cancel();
       }
-      if (mounted) setState(() => _cooldown = _cooldown > 0 ? _cooldown - 1 : 0);
+      if (mounted)
+        setState(() => _cooldown = _cooldown > 0 ? _cooldown - 1 : 0);
     });
   }
 
@@ -383,7 +505,8 @@ class _VerifyScreenState extends State<VerifyScreen> {
   Widget build(BuildContext context) {
     return _AuthPage(
       title: 'تأكيد الإيميل',
-      subtitle: 'أرسلنا كودا مكونا من أرقام إلى ${widget.email}. اكتبه هنا. قد تجده في صندوق الرسائل غير المرغوبة (Spam).',
+      subtitle:
+          'أرسلنا كودا مكونا من أرقام إلى ${widget.email}. اكتبه هنا. قد تجده في صندوق الرسائل غير المرغوبة (Spam).',
       children: [
         Form(
           key: _form,
@@ -393,7 +516,10 @@ class _VerifyScreenState extends State<VerifyScreen> {
             icon: Icons.pin_rounded,
             keyboard: TextInputType.number,
             ltr: true,
-            formatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(8)],
+            formatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(8),
+            ],
             validator: validateCode,
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _confirm(),
@@ -401,11 +527,21 @@ class _VerifyScreenState extends State<VerifyScreen> {
           ),
         ),
         const SizedBox(height: 22),
-        BigButton(label: 'تأكيد', icon: Icons.verified_rounded, loading: _busy, onPressed: _confirm),
+        BigButton(
+          label: 'تأكيد',
+          icon: Icons.verified_rounded,
+          loading: _busy,
+          onPressed: _confirm,
+        ),
         const SizedBox(height: 12),
         TextButton(
           onPressed: _cooldown == 0 ? _resend : null,
-          child: Text(_cooldown == 0 ? 'لم يصلني الكود، أرسل كودا جديدا' : 'إعادة الإرسال بعد $_cooldown ثانية', style: tx(16, weight: 700)),
+          child: Text(
+            _cooldown == 0
+                ? 'لم يصلني الكود، أرسل كودا جديدا'
+                : 'إعادة الإرسال بعد $_cooldown ثانية',
+            style: tx(16, weight: 700),
+          ),
         ),
       ],
     );
@@ -452,7 +588,10 @@ class _LoginScreenState extends State<LoginScreen> {
           // الكود السابق ما زال صالحا إذا فشل الإرسال.
         }
         if (!mounted) return;
-        Navigator.push(context, MaterialPageRoute<void>(builder: (_) => VerifyScreen(email: email)));
+        Navigator.push(
+          context,
+          MaterialPageRoute<void>(builder: (_) => VerifyScreen(email: email)),
+        );
       } else {
         showMessage(context, arabicError(e), error: true);
       }
@@ -471,7 +610,15 @@ class _LoginScreenState extends State<LoginScreen> {
           key: _form,
           child: Column(
             children: [
-              _Field(controller: _email, label: 'الإيميل', icon: Icons.email_rounded, keyboard: TextInputType.emailAddress, validator: validateEmail, ltr: true, autofillHints: const [AutofillHints.email]),
+              _Field(
+                controller: _email,
+                label: 'الإيميل',
+                icon: Icons.email_rounded,
+                keyboard: TextInputType.emailAddress,
+                validator: validateEmail,
+                ltr: true,
+                autofillHints: const [AutofillHints.email],
+              ),
               const SizedBox(height: 14),
               _Field(
                 controller: _pass,
@@ -485,7 +632,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 autofillHints: const [AutofillHints.password],
                 suffix: IconButton(
                   tooltip: _show ? 'إخفاء' : 'إظهار',
-                  icon: Icon(_show ? Icons.visibility_off_rounded : Icons.visibility_rounded),
+                  icon: Icon(
+                    _show
+                        ? Icons.visibility_off_rounded
+                        : Icons.visibility_rounded,
+                  ),
                   onPressed: () => setState(() => _show = !_show),
                 ),
               ),
@@ -493,16 +644,32 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
         const SizedBox(height: 22),
-        BigButton(label: 'دخول', icon: Icons.login_rounded, loading: _busy, onPressed: _submit),
+        BigButton(
+          label: 'دخول',
+          icon: Icons.login_rounded,
+          loading: _busy,
+          onPressed: _submit,
+        ),
         const SizedBox(height: 10),
         TextButton(
-          onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const ForgotPasswordScreen())),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => const ForgotPasswordScreen(),
+            ),
+          ),
           child: Text('نسيت كلمة السر؟', style: tx(16, weight: 700)),
         ),
         if (!widget.teacher)
           TextButton(
-            onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute<void>(builder: (_) => const SignUpScreen())),
-            child: Text('ليس لدي حساب، أريد إنشاء حساب', style: tx(16, weight: 700, color: AppColors.muted)),
+            onPressed: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const SignUpScreen()),
+            ),
+            child: Text(
+              'ليس لدي حساب، أريد إنشاء حساب',
+              style: tx(16, weight: 700, color: AppColors.muted),
+            ),
           ),
       ],
     );
@@ -540,7 +707,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     }
     setState(() => _busy = true);
     try {
-      await AppScope.read(context).repo.api.sendRecovery(_email.text.trim().toLowerCase());
+      await AppScope.read(
+        context,
+      ).repo.api.sendRecovery(_email.text.trim().toLowerCase());
       if (mounted) setState(() => _sent = true);
     } catch (e) {
       if (mounted) showMessage(context, arabicError(e), error: true);
@@ -553,7 +722,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (!_form.currentState!.validate()) return;
     setState(() => _busy = true);
     try {
-      await AppScope.read(context).repo.api.resetPassword(_email.text.trim().toLowerCase(), _code.text.trim(), _pass.text);
+      await AppScope.read(context).repo.api.resetPassword(
+        _email.text.trim().toLowerCase(),
+        _code.text.trim(),
+        _pass.text,
+      );
       if (!mounted) return;
       showMessage(context, 'تم تغيير كلمة السر. سجل دخولك بها الآن.');
       Navigator.pop(context);
@@ -568,18 +741,46 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     return _AuthPage(
       title: 'استعادة كلمة السر',
-      subtitle: _sent ? 'أرسلنا كودا إلى إيميلك. اكتبه مع كلمة السر الجديدة.' : 'اكتب إيميلك وسنرسل لك كودا لتغيير كلمة السر.',
+      subtitle: _sent
+          ? 'أرسلنا كودا إلى إيميلك. اكتبه مع كلمة السر الجديدة.'
+          : 'اكتب إيميلك وسنرسل لك كودا لتغيير كلمة السر.',
       children: [
         Form(
           key: _form,
           child: Column(
             children: [
-              _Field(controller: _email, label: 'الإيميل', icon: Icons.email_rounded, keyboard: TextInputType.emailAddress, ltr: true, validator: validateEmail),
+              _Field(
+                controller: _email,
+                label: 'الإيميل',
+                icon: Icons.email_rounded,
+                keyboard: TextInputType.emailAddress,
+                ltr: true,
+                validator: validateEmail,
+              ),
               if (_sent) ...[
                 const SizedBox(height: 14),
-                _Field(controller: _code, label: 'الكود', icon: Icons.pin_rounded, keyboard: TextInputType.number, ltr: true, formatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(8)], validator: validateCode),
+                _Field(
+                  controller: _code,
+                  label: 'الكود',
+                  icon: Icons.pin_rounded,
+                  keyboard: TextInputType.number,
+                  ltr: true,
+                  formatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(8),
+                  ],
+                  validator: validateCode,
+                ),
                 const SizedBox(height: 14),
-                _Field(controller: _pass, label: 'كلمة السر الجديدة', icon: Icons.lock_rounded, obscure: true, ltr: true, validator: validatePassword, textInputAction: TextInputAction.done),
+                _Field(
+                  controller: _pass,
+                  label: 'كلمة السر الجديدة',
+                  icon: Icons.lock_rounded,
+                  obscure: true,
+                  ltr: true,
+                  validator: validatePassword,
+                  textInputAction: TextInputAction.done,
+                ),
               ],
             ],
           ),

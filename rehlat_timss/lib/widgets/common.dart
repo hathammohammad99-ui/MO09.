@@ -67,10 +67,23 @@ class _BigButtonState extends State<BigButton> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (widget.loading)
-                SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 3, color: fg))
+                SizedBox(
+                  width: 24,
+                  height: 24,
+                  child: CircularProgressIndicator(strokeWidth: 3, color: fg),
+                )
               else ...[
-                if (widget.icon != null) ...[Icon(widget.icon, color: fg, size: 26), const SizedBox(width: 10)],
-                Flexible(child: Text(widget.label, style: tx(19, weight: 800, color: fg), overflow: TextOverflow.ellipsis)),
+                if (widget.icon != null) ...[
+                  Icon(widget.icon, color: fg, size: 26),
+                  const SizedBox(width: 10),
+                ],
+                Flexible(
+                  child: Text(
+                    widget.label,
+                    style: tx(19, weight: 800, color: fg),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               ],
             ],
           ),
@@ -82,7 +95,14 @@ class _BigButtonState extends State<BigButton> {
 
 /// بطاقة بيضاء مدورة بظل ناعم.
 class AppCard extends StatelessWidget {
-  const AppCard({super.key, required this.child, this.padding = const EdgeInsets.all(18), this.onTap, this.color = Colors.white, this.border});
+  const AppCard({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(18),
+    this.onTap,
+    this.color = Colors.white,
+    this.border,
+  });
 
   final Widget child;
   final EdgeInsets padding;
@@ -98,14 +118,24 @@ class AppCard extends StatelessWidget {
         color: color,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: border ?? AppColors.line, width: 2),
-        boxShadow: const [BoxShadow(color: Color(0x146C4DF6), blurRadius: 14, offset: Offset(0, 6))],
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x146C4DF6),
+            blurRadius: 14,
+            offset: Offset(0, 6),
+          ),
+        ],
       ),
       child: child,
     );
     if (onTap == null) return box;
     return Material(
       color: Colors.transparent,
-      child: InkWell(borderRadius: BorderRadius.circular(22), onTap: onTap, child: box),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: box,
+      ),
     );
   }
 }
@@ -122,11 +152,17 @@ class Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(30)),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(30),
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[Icon(icon, size: 16, color: color), const SizedBox(width: 5)],
+          if (icon != null) ...[
+            Icon(icon, size: 16, color: color),
+            const SizedBox(width: 5),
+          ],
           Text(text, style: tx(14, weight: 700, color: color, height: 1.3)),
         ],
       ),
@@ -136,7 +172,13 @@ class Pill extends StatelessWidget {
 
 /// شريط تقدم بزوايا مدورة.
 class BarMeter extends StatelessWidget {
-  const BarMeter({super.key, required this.value, this.color = AppColors.teal, this.height = 14, this.background = AppColors.line});
+  const BarMeter({
+    super.key,
+    required this.value,
+    this.color = AppColors.teal,
+    this.height = 14,
+    this.background = AppColors.line,
+  });
 
   final double value;
   final Color color;
@@ -194,11 +236,20 @@ class ErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.cloud_off_rounded, size: 64, color: AppColors.muted),
+            const Icon(
+              Icons.cloud_off_rounded,
+              size: 64,
+              color: AppColors.muted,
+            ),
             const SizedBox(height: 14),
             Text(message, style: tx(18), textAlign: TextAlign.center),
             const SizedBox(height: 18),
-            BigButton(label: 'إعادة المحاولة', onPressed: onRetry, icon: Icons.refresh_rounded, expand: false),
+            BigButton(
+              label: 'إعادة المحاولة',
+              onPressed: onRetry,
+              icon: Icons.refresh_rounded,
+              expand: false,
+            ),
           ],
         ),
       ),
@@ -209,25 +260,47 @@ class ErrorView extends StatelessWidget {
 void showMessage(BuildContext context, String text, {bool error = false}) {
   final m = ScaffoldMessenger.of(context);
   m.hideCurrentSnackBar();
-  m.showSnackBar(SnackBar(
-    content: Row(children: [
-      Icon(error ? Icons.error_outline_rounded : Icons.check_circle_rounded, color: error ? AppColors.pink : AppColors.green),
-      const SizedBox(width: 10),
-      Expanded(child: Text(text)),
-    ]),
-    duration: const Duration(seconds: 4),
-  ));
+  m.showSnackBar(
+    SnackBar(
+      content: Row(
+        children: [
+          Icon(
+            error ? Icons.error_outline_rounded : Icons.check_circle_rounded,
+            color: error ? AppColors.pink : AppColors.green,
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Text(text)),
+        ],
+      ),
+      duration: const Duration(seconds: 4),
+    ),
+  );
 }
 
-Future<bool> confirmDialog(BuildContext context, {required String title, required String body, String yes = 'نعم', String no = 'لا'}) async {
+Future<bool> confirmDialog(
+  BuildContext context, {
+  required String title,
+  required String body,
+  String yes = 'نعم',
+  String no = 'لا',
+}) async {
   final r = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
       title: Text(title),
       content: Text(body),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(no, style: tx(17, weight: 700, color: AppColors.muted))),
-        TextButton(onPressed: () => Navigator.pop(c, true), child: Text(yes, style: tx(17, weight: 800, color: AppColors.primary))),
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: Text(no, style: tx(17, weight: 700, color: AppColors.muted)),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(
+            yes,
+            style: tx(17, weight: 800, color: AppColors.primary),
+          ),
+        ),
       ],
     ),
   );
@@ -236,7 +309,12 @@ Future<bool> confirmDialog(BuildContext context, {required String title, require
 
 /// صفحة بخلفية متدرجة ناعمة وعرض محدود يناسب الشاشات الكبيرة.
 class PageShell extends StatelessWidget {
-  const PageShell({super.key, required this.child, this.maxWidth = 760, this.padding = const EdgeInsets.fromLTRB(18, 8, 18, 28)});
+  const PageShell({
+    super.key,
+    required this.child,
+    this.maxWidth = 760,
+    this.padding = const EdgeInsets.fromLTRB(18, 8, 18, 28),
+  });
 
   final Widget child;
   final double maxWidth;
@@ -246,7 +324,11 @@ class PageShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: const BoxDecoration(
-        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFEDE9FF), AppColors.bg]),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFEDE9FF), AppColors.bg],
+        ),
       ),
       child: SafeArea(
         child: Align(
@@ -270,6 +352,19 @@ String formatDuration(int ms) {
 }
 
 String formatDate(DateTime d) {
-  const months = ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'];
+  const months = [
+    'كانون الثاني',
+    'شباط',
+    'آذار',
+    'نيسان',
+    'أيار',
+    'حزيران',
+    'تموز',
+    'آب',
+    'أيلول',
+    'تشرين الأول',
+    'تشرين الثاني',
+    'كانون الأول',
+  ];
   return '${d.day} ${months[d.month - 1]}';
 }

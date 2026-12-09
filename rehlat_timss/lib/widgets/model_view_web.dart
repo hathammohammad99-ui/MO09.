@@ -58,7 +58,8 @@ class _WebViewerState extends State<_WebViewer> {
     final html = modelPageHtml(
       info: widget.info,
       modelUrl: '${prefix}assets/models/${widget.info.key}.glb',
-      scriptUrl: '${prefix}packages/model_viewer_plus/assets/model-viewer.min.js',
+      scriptUrl:
+          '${prefix}packages/model_viewer_plus/assets/model-viewer.min.js',
       showHotspots: widget.showHotspots,
       autoRotate: widget.autoRotate,
       background: 'transparent',
@@ -91,7 +92,10 @@ class _WebViewerState extends State<_WebViewer> {
   void didUpdateWidget(covariant _WebViewer old) {
     super.didUpdateWidget(old);
     if (old.selected != widget.selected && widget.selected != null) {
-      _frame?.contentWindow?.postMessage('select:${widget.selected}'.toJS, '*'.toJS);
+      _frame?.contentWindow?.postMessage(
+        'select:${widget.selected}'.toJS,
+        '*'.toJS,
+      );
     }
   }
 
